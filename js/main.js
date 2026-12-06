@@ -154,6 +154,18 @@
   });
 
   /* ---- VELIDI.AI: TechText (React Bits, port em JS puro) com as cores do site ---- */
+  // a folha do Google Fonts carrega sem bloquear a página
+  const fontCssLoaded = new Promise((r) => {   // espera de verdade (até 8 s), para o "VELIDI" desenhado
+    const ok = () => [...document.styleSheets].some((x) => x.href && x.href.includes("fonts.googleapis.com"));
+    if (ok()) return r();
+    const iv = setInterval(() => { if (ok()) { clearInterval(iv); r(); } }, 30);
+    setTimeout(() => { clearInterval(iv); r(); }, 8000);
+  });
+  // as animações de texto esperam no máximo 1,5 s
+  const fontCss = Promise.race([fontCssLoaded, new Promise((r) => setTimeout(r, 1500))]);
+  // Até a fonte Archivo chegar, fica o "VELIDI" em texto (mesmo dourado); o efeito entra depois.
+  // Assim, em conexão lenta, nunca aparece só o ".AI".
+  const startTechText = () => {
   if (window.TechText && window.ResizeObserver) {
     const GOLD = [[0, "#FFF3C9"], [0.18, "#F3DC8B"], [0.52, "#D4AF37"], [1, "#8C6C16"]];
     $$("[data-techtext]").forEach((el) => {
@@ -187,7 +199,7 @@
         speed: 0.8,
         selection: false,
         labels: false,
-        autoStart: !isHero || !hasGSAP || reduce,   // no topo, a intro espera o loader
+        autoStart: !isHero || !hasGSAP || reduce || !!window.__heroIntroDone,   // no topo, a intro espera o loader
         onLayout: (v) => {
           if (!ai) return;
           ai.style.left = `${el.offsetLeft + v.right + v.size * 0.03}px`;
@@ -200,6 +212,11 @@
       if (isHero) window.__heroTT = t;
     });
   }
+  };
+  const archivoReady = document.fonts && document.fonts.load
+    ? Promise.race([fontCssLoaded.then(() => document.fonts.load('800 expanded 100px "Archivo"', "VELIDI")), new Promise((r) => setTimeout(r, 9000))])
+    : Promise.resolve();
+  archivoReady.then(startTechText, startTechText);
 
   /* ---- projetos: leque de celulares (Card Spread) ---- */
   if (window.CardSpread && $("#spread")) {
@@ -388,7 +405,10 @@
    * Movimento (GSAP)
    * ========================================================= */
   // espera as fontes (o SplitText mede as linhas) — no máximo 1,2 s
-  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
+  const fontsReady = Promise.race([
+    fontCss.then(() => (document.fonts ? document.fonts.ready : null)),
+    new Promise((r) => setTimeout(r, 1500)),
+  ]);
   fontsReady.then(startMotion);
 
   function startMotion() {
@@ -467,7 +487,7 @@
     const tl = gsap.timeline({ defaults: { ease: EASE } });
     tl.to(heroPhoto, { scale: 1, autoAlpha: 1, filter: "blur(0px)", duration: 1.8, clearProps: "filter" }, 0)
       .to(heroLetters, { yPercent: 0, autoAlpha: 1, rotateX: 0, filter: "blur(0px)", duration: 1.4, stagger: 0.07, clearProps: "filter" }, 0.15)
-      .call(() => window.__heroTT && window.__heroTT.play(), null, 0.15)   // TechText: intro "type"
+      .call(() => { window.__heroIntroDone = true; window.__heroTT && window.__heroTT.play(); }, null, 0.15)   // TechText: intro "type"
       .to(".hero__word .tt-ai", { autoAlpha: 1, y: 0, duration: 0.8 }, 1.45)
       .to(leadSplit.lines, { yPercent: 0, duration: 1.2, stagger: 0.12 }, 0.55)
       .to(heroBits.filter((b) => b.dataset.hero !== "lead"), { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.7)
@@ -477,7 +497,7 @@
   };
 
   // conexão lenta: se as animações chegaram tarde, não segura o visitante numa abertura
-  const late = performance.now() > 1800;
+  const late = performance.now() > 2200;
   if (seen || late) {
     loader.remove();
     heroIntro();
@@ -486,13 +506,14 @@
     const count = $("#loaderCount");
     const prog = { v: 0 };
     const finish = () => { if (loader.isConnected) loader.remove(); lenis && lenis.start(); try { sessionStorage.setItem("velidi-intro", "1"); } catch (e) {} };
-    const ltl = gsap.timeline({ onComplete: finish });
+    const ltl = gsap.timeline();
     ltl.fromTo(".loader__word span", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: EASE, stagger: 0.035, immediateRender: true }, 0)
       .to(".loader__bar i", { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 0.05)
       .to(prog, { v: 100, duration: 0.9, ease: "power2.inOut", onUpdate: () => { count.textContent = String(Math.round(prog.v)).padStart(3, "0"); } }, 0.05)
       .to(".loader__word span", { yPercent: -105, duration: 0.4, ease: "power3.in", stagger: 0.02 }, 0.95)
       .to(".loader__meta, .loader__bar", { autoAlpha: 0, duration: 0.3 }, 0.95)
       .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 0.65, ease: "power4.inOut" }, 1.1)
+      .call(finish, null, 1.76)      // abertura fora da tela: remove e libera a rolagem já
       .add(heroIntro(), 1.25);
     // um toque, clique ou tecla pula a abertura
     const skip = () => { if (ltl.time() < 1.1) ltl.seek(1.1); };

@@ -617,15 +617,6 @@ a.channels__v:hover { color: var(--gold); }
 }
 
 /* ---------- ajustes de conversão (dez/2026) ---------- */
-/* serviços: descrição curta sempre visível, também no celular */
-.svc-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: 100%; margin-top: 1rem; border-top: 1px solid var(--line-2); text-align: left; }
-.svc-list li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.3rem; padding: 1.3rem 1rem 1.4rem 0.2rem; border-bottom: 1px solid var(--line-2); }
-.svc-list li:not(:nth-child(3n)) { border-right: 1px solid var(--line); padding-right: 1.2rem; }
-.svc-list li:nth-child(3n + 2), .svc-list li:nth-child(3n) { padding-left: 1.2rem; }
-.svc-list__n { grid-row: span 2; font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--gold); padding-top: 0.2rem; }
-.svc-list b { font-weight: 500; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 1.02rem; letter-spacing: 0.01em; }
-.svc-list__d { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
-
 /* fim dos projetos: WhatsApp direto */
 .projetos__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 
@@ -645,17 +636,7 @@ a.channels__v:hover { color: var(--gold); }
 .brief__preview pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--f-mono); font-size: 0.8rem; line-height: 1.6; color: var(--fg); padding: 0.9rem 1rem; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(212, 175, 55, 0.35); max-height: 15rem; overflow: auto; }
 .brief__alt { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .brief__alt .btn { --h: 46px; flex: 1 1 12rem; font-size: 0.6875rem; }
-@media (max-width: 1023.98px) {
-  .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .svc-list li:not(:nth-child(3n)) { border-right: 0; padding-right: 1rem; }
-  .svc-list li:nth-child(3n + 2), .svc-list li:nth-child(3n) { padding-left: 0.2rem; }
-  .svc-list li:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 1.2rem; }
-  .svc-list li:nth-child(even) { padding-left: 1.2rem; }
-}
 @media (max-width: 640px) {
-  .svc-list { grid-template-columns: minmax(0, 1fr); }
-  .svc-list li:nth-child(odd) { border-right: 0; padding-right: 0; }
-  .svc-list li:nth-child(even) { padding-left: 0.2rem; }
   .brief__more-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .brief__head { flex-wrap: wrap; gap: 0.4rem 1rem; }
