@@ -23,7 +23,7 @@
 
     const base = cards.map((_, i) => (n === 1 ? 0 : -o.arc / 2 + (i * o.arc) / (n - 1)));
     const st = cards.map(() => ({ a: 0, va: 0, l: 0, vl: 0 }));   // ângulo e elevação de cada card, com velocidade
-    let hovering = false, active = -1, shown = false, raf = 0, last = 0, pivot = { x: 0, y: 0 }, pointerFocus = false;
+    let hovering = false, active = -1, shown = false, raf = 0, last = 0, pivot = { x: 0, y: 0 }, pointerFocus = false, stageW = 1;
 
     /* ---------- geometria: o leque pendurado num círculo invisível ---------- */
     const geometry = () => {
@@ -39,6 +39,7 @@
       });
       const W = Math.ceil(maxX - minX + 24), H = Math.ceil(maxY - minY + 24);
       pivot = { x: -minX + 12, y: -minY + 12 };
+      stageW = W;
       stage.style.width = W + "px";
       stage.style.height = H + "px";
       cards.forEach((c) => {
@@ -124,13 +125,36 @@
     if (o.interactive) {
       root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; kick(); } });
       root.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; active = -1; kick(); } });
+      /* Qual card está sob o ponteiro: decidido pelo ângulo em relação ao centro do leque,
+       * não pelo elemento por cima. Assim o card em destaque não cobre os vizinhos
+       * e cada projeto é fácil de escolher, mesmo com os cards sobrepostos. */
+      const pick = (e) => {
+        const r = stage.getBoundingClientRect();
+        const scale = r.width / stageW || 1;
+        const x = (e.clientX - r.left) / scale - pivot.x;
+        const y = pivot.y - (e.clientY - r.top) / scale;
+        const dist = Math.hypot(x, y);
+        if (dist < o.radius - o.cardHeight / 2 - o.lift - 30 || dist > o.radius + o.cardHeight / 2 + 30) return -1;
+        const ang = (Math.atan2(x, y) * 180) / Math.PI;
+        let best = -1, bestD = Infinity;
+        st.forEach((s, i) => { const d = Math.abs(s.a - ang); if (d < bestD) { bestD = d; best = i; } });
+        const halfSpan = (Math.atan2(o.cardWidth / 2, o.radius) * 180) / Math.PI + 2;
+        return bestD <= Math.max(halfSpan, (o.arc / Math.max(1, n - 1)) / 2 + 1) ? best : -1;
+      };
+      root.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const i = pick(e); if (i >= 0) setActive(i); } });
       cards.forEach((c, i) => {
-        c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") setActive(i); });
-        // foco só pelo teclado ativa o card; no toque/clique quem decide é o handler de click
+        // foco só pelo teclado ativa o card; clique e toque são decididos pelo ângulo
         c.addEventListener("pointerdown", () => { pointerFocus = true; setTimeout(() => { pointerFocus = false; }, 400); });
         c.addEventListener("focus", () => { if (!pointerFocus) setActive(i); });
+      });
+      root.addEventListener("click", (e) => {
+        if (e.detail === 0) return;                 // Enter no teclado: segue o link do card focado
+        const i = pick(e);
+        if (i < 0) return;
+        e.preventDefault();
         // no toque: o 1º toque escolhe o celular, o 2º abre o projeto
-        c.addEventListener("click", (e) => { if (touch && active !== i) { e.preventDefault(); setActive(i); } });
+        if (touch && active !== i) { setActive(i); return; }
+        window.open(cards[i].href, "_blank", "noopener");
       });
       root.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;

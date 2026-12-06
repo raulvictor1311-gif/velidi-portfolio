@@ -42,49 +42,71 @@
 
   /* ---- formulário de briefing → WhatsApp ---- */
   const form = $("#brief");
-  const filled = $("#briefFilled");
   const errBox = $("#briefError");
   const fallbackLink = $("#waFallback");
-  const countFilled = () => {
-    const names = ["nome", "empresa", "tipo", "ideia", "objetivo", "atual", "prazo", "cidade"];
-    const data = new FormData(form);
-    filled.textContent = names.filter((n) => String(data.get(n) || "").trim()).length;
+  const preview = $("#briefPreview");
+  const mailBtn = $("#briefMail");
+  const copyBtn = $("#briefCopy");
+  const EMAIL = "ai.velidi@gmail.com";
+
+  // monta a mensagem; bold=true usa o *negrito* do WhatsApp
+  const message = (bold) => {
+    const d = new FormData(form);
+    const v = (k) => String(d.get(k) || "").trim();
+    const f = (k, t) => (bold ? `*${k}:* ${t}` : `${k}: ${t}`);
+    return [
+      "Olá, Raul! Vim pelo portfólio da VELIDI.AI.",
+      "",
+      f("Nome", v("nome") || "…"),
+      f("Preciso de", v("tipo") || "…"),
+      f("Ideia", v("ideia") || "…"),
+      v("empresa") ? f("Empresa/projeto", v("empresa")) : null,
+      v("objetivo") ? f("Objetivo", v("objetivo")) : null,
+      v("atual") ? f("Site/sistema atual", v("atual")) : null,
+      v("prazo") ? f("Prazo", v("prazo")) : null,
+      v("cidade") ? f("Cidade", v("cidade")) : null,
+    ].filter((l) => l !== null).join("\n");
   };
-  form.addEventListener("input", countFilled);
-  form.addEventListener("change", countFilled);
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  const refresh = () => {
+    preview.textContent = message(false);
+    mailBtn.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Briefing pelo portfólio VELIDI.AI")}&body=${encodeURIComponent(message(false))}`;
+  };
+  // confere os 3 campos obrigatórios; devolve true se está tudo certo
+  const validate = () => {
     const d = new FormData(form);
     const v = (k) => String(d.get(k) || "").trim();
     const missing = [];
     $$(".field", form).forEach((f) => f.classList.remove("is-invalid"));
     if (!v("nome")) { missing.push("seu nome"); $("#f-nome").closest(".field").classList.add("is-invalid"); }
-    if (!v("tipo")) { missing.push("o tipo de projeto"); $(".choices").closest(".field").classList.add("is-invalid"); }
+    if (!v("tipo")) { missing.push("o que você precisa"); $(".choices").closest(".field").classList.add("is-invalid"); }
     if (!v("ideia")) { missing.push("sua ideia"); $("#f-ideia").closest(".field").classList.add("is-invalid"); }
     if (missing.length) {
-      errBox.textContent = "Preencha " + missing.join(", ").replace(/, ([^,]*)$/, " e $1") + " para montar a mensagem.";
+      errBox.textContent = "Falta preencher " + missing.join(", ").replace(/, ([^,]*)$/, " e $1") + ".";
       errBox.hidden = false;
       const first = $(".is-invalid input, .is-invalid textarea", form);
       if (first) first.focus();
-      return;
+      return false;
     }
     errBox.hidden = true;
-    const lines = [
-      `Olá, Raul! Vim pelo portfólio da VELIDI.AI.`,
-      ``,
-      `*Nome:* ${v("nome")}`,
-      v("empresa") ? `*Empresa/projeto:* ${v("empresa")}` : null,
-      `*Preciso de:* ${v("tipo")}`,
-      `*Ideia:* ${v("ideia")}`,
-      v("objetivo") ? `*Objetivo:* ${v("objetivo")}` : null,
-      v("atual") ? `*Site/sistema atual:* ${v("atual")}` : null,
-      v("prazo") ? `*Prazo:* ${v("prazo")}` : null,
-      v("cidade") ? `*Cidade:* ${v("cidade")}` : null,
-    ].filter((l) => l !== null);
-    const url = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`;
-    fallbackLink.href = url;
+    return true;
+  };
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+  refresh();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    fallbackLink.href = `https://wa.me/${WA}?text=${encodeURIComponent(message(true))}`;
     fallbackLink.hidden = false;
     fallbackLink.click();
+  });
+  mailBtn.addEventListener("click", (e) => { if (!validate()) e.preventDefault(); else refresh(); });
+  copyBtn.addEventListener("click", () => {
+    if (!validate()) return;
+    const label = copyBtn.querySelector("span");
+    const done = (t) => { label.textContent = t; setTimeout(() => { label.textContent = "Copiar mensagem"; }, 2000); };
+    const selectPreview = () => { const r = document.createRange(); r.selectNodeContents(preview); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Selecionada, copie"); };
+    try { navigator.clipboard.writeText(message(false)).then(() => done("Mensagem copiada"), selectPreview); } catch (err) { selectPreview(); }
   });
 
   /* ---- menu mobile ---- */
@@ -365,8 +387,8 @@
   /* =========================================================
    * Movimento (GSAP)
    * ========================================================= */
-  // espera as fontes (o SplitText mede as linhas) — no máximo 2,5 s
-  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]) : Promise.resolve();
+  // espera as fontes (o SplitText mede as linhas) — no máximo 1,2 s
+  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
   fontsReady.then(startMotion);
 
   function startMotion() {
@@ -401,11 +423,11 @@
     [...targets].forEach((el) => {
       if ((el.dataset.reveal || "words") === "words") {
         const split = SplitText.create(el, { type: "words", wordsClass: "wd" });
-        gsap.set(split.words, { autoAlpha: 0, y: "0.45em", filter: "blur(10px)" });
+        gsap.set(split.words, { autoAlpha: 0, y: "0.45em", filter: "blur(4px)" });
         tl.to(split.words, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: EASE, stagger: 0.07, clearProps: "filter" }, at);
         at += 0.15 + split.words.length * 0.05;
       } else {
-        gsap.set(el, { autoAlpha: 0, y: 28, filter: "blur(6px)" });
+        gsap.set(el, { autoAlpha: 0, y: 24, filter: "blur(3px)" });
         tl.to(el, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: EASE, clearProps: "filter" }, at);
         at += 0.14;
       }
@@ -432,9 +454,9 @@
   const heroTags = $$(".hero__tags .tag");
   const leadSplit = SplitText.create($(".hero__lead"), { type: "lines", linesClass: "ln", mask: "lines" });
 
-  gsap.set(heroLetters, { yPercent: 70, autoAlpha: 0, rotateX: -60, filter: "blur(12px)", transformOrigin: "50% 100%" });
+  gsap.set(heroLetters, { yPercent: 70, autoAlpha: 0, rotateX: -60, filter: "blur(6px)", transformOrigin: "50% 100%" });
   gsap.set(".hero__word .tt-ai", { autoAlpha: 0, y: 12 });
-  gsap.set(heroPhoto, { scale: 1.14, autoAlpha: 0, filter: "blur(16px)" });
+  gsap.set(heroPhoto, { scale: 1.1, autoAlpha: 0, filter: "blur(8px)" });
   gsap.set(heroTags, { autoAlpha: 0, scale: 0.6 });
   gsap.set(heroBits, { autoAlpha: 0, y: 24 });
   gsap.set(leadSplit.lines, { yPercent: 110 });
@@ -454,23 +476,28 @@
     return tl;
   };
 
-  if (seen) {
+  // conexão lenta: se as animações chegaram tarde, não segura o visitante numa abertura
+  const late = performance.now() > 1800;
+  if (seen || late) {
     loader.remove();
     heroIntro();
   } else {
     lenis && lenis.stop();
     const count = $("#loaderCount");
     const prog = { v: 0 };
-    const ltl = gsap.timeline({
-      onComplete: () => { loader.remove(); lenis && lenis.start(); try { sessionStorage.setItem("velidi-intro", "1"); } catch (e) {} },
-    });
-    ltl.fromTo(".loader__word span", { yPercent: 105 }, { yPercent: 0, duration: 0.9, ease: EASE, stagger: 0.05, immediateRender: true }, 0)
-      .to(".loader__bar i", { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0.1)
-      .to(prog, { v: 100, duration: 1.5, ease: "power2.inOut", onUpdate: () => { count.textContent = String(Math.round(prog.v)).padStart(3, "0"); } }, 0.1)
-      .to(".loader__word span", { yPercent: -105, duration: 0.6, ease: "power3.in", stagger: 0.03 }, 1.75)
-      .to(".loader__meta, .loader__bar", { autoAlpha: 0, duration: 0.4 }, 1.75)
-      .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "power4.inOut" }, 2.1)
-      .add(heroIntro(), 2.35);
+    const finish = () => { if (loader.isConnected) loader.remove(); lenis && lenis.start(); try { sessionStorage.setItem("velidi-intro", "1"); } catch (e) {} };
+    const ltl = gsap.timeline({ onComplete: finish });
+    ltl.fromTo(".loader__word span", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: EASE, stagger: 0.035, immediateRender: true }, 0)
+      .to(".loader__bar i", { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 0.05)
+      .to(prog, { v: 100, duration: 0.9, ease: "power2.inOut", onUpdate: () => { count.textContent = String(Math.round(prog.v)).padStart(3, "0"); } }, 0.05)
+      .to(".loader__word span", { yPercent: -105, duration: 0.4, ease: "power3.in", stagger: 0.02 }, 0.95)
+      .to(".loader__meta, .loader__bar", { autoAlpha: 0, duration: 0.3 }, 0.95)
+      .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 0.65, ease: "power4.inOut" }, 1.1)
+      .add(heroIntro(), 1.25);
+    // um toque, clique ou tecla pula a abertura
+    const skip = () => { if (ltl.time() < 1.1) ltl.seek(1.1); };
+    loader.addEventListener("pointerdown", skip, { once: true });
+    addEventListener("keydown", skip, { once: true });
   }
 
   /* ---------- HERO: parallax de rolagem e de mouse ---------- */
@@ -534,7 +561,7 @@
   /* ---------- texto que acende palavra por palavra (scrub) ---------- */
   $$(".scrub-text").forEach((el) => {
     const split = SplitText.create(el, { type: "words", wordsClass: "wd" });
-    gsap.set(split.words, { opacity: 0.14 });
+    gsap.set(split.words, { opacity: 0.32 });
     gsap.to(split.words, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: 0.4 } });
   });
 
