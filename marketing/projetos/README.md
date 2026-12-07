@@ -6,11 +6,11 @@ Mesmo visual do portfólio: preto, dourado e roxo, títulos largos e serifa itá
 Ordem dos arquivos em `out/` (sugestão de ordem no destaque):
 
 01 La Cruz Estúdio Automotivo · 02 Jesus Lives · 03 Finlux · 04 Maná Café · 05 Minha Rotina · 06 DNA CT ·
-07 Lumen Bíblia · 08 W-Race · 09 MotoFlash · 10 Conexão Divina · 11 Studio Lumière (projeto conceitual)
+07 Lumen Bíblia · 08 Rose Doces · 09 Conexão Divina · 10 Studio Lumière (projeto conceitual)
 
 Sobre as telas (`src/shots/`):
 - Capturadas direto dos sites em 19/11/2026, em largura de celular (390 px).
-- Minha Rotina e W-Race mostram só a tela de login sem conta; para eles foram usados prints reais do app logado, enviados pelo Raul.
+- Minha Rotina mostra só a tela de login sem conta; para ela e para a Rose Doces foram usados prints reais do app, enviados pelo Raul.
 - Foram escondidos apenas os selos de editor ("Edit with Lovable/Base44"), que não fazem parte dos sites.
 - Bio Sites não tem banner próprio porque não tem link; o Studio Lumière (conceitual) é o exemplo de bio site.
 
