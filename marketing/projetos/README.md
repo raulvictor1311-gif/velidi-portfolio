@@ -6,7 +6,7 @@ Mesmo visual do portfólio: preto, dourado e roxo, títulos largos e serifa itá
 Ordem dos arquivos em `out/` (sugestão de ordem no destaque):
 
 01 La Cruz Estúdio Automotivo · 02 Jesus Lives · 03 Finlux · 04 Maná Café · 05 Minha Rotina · 06 DNA CT ·
-07 Rose Doces · 08 TORVEN Oficinas · 09 Conexão Divina · 10 Studio Lumière (projeto conceitual)
+07 Rose Doces · 08 TORVEN Oficinas · 09 DEV CITY · 10 Conexão Divina · 11 Studio Lumière (projeto conceitual)
 
 Sobre as telas (`src/shots/`):
 - Capturadas direto dos sites em 19/11/2026, em largura de celular (390 px).
