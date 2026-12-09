@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Panfleto VELIDI.AI — A5 frente e verso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Panfleto A5 (148 × 210 mm), frente e verso, com 3 mm de sangria (154 × 216 mm).
+ * Margem de segurança: 7 mm do corte. Gere o PDF com render.js. */
+@page { size: 154mm 216mm; margin: 0; }
+:root {
+  --ink: #0A0A0A; --coal: #111113; --fg: #F4F1EA; --muted: #B3ADA2; --dim: #7A756C;
+  --gold: #D4AF37; --gold-hi: #F3DC8B; --gold-lo: #8C6C16; --violet: #7C3AED; --violet-2: #8B5CF6;
+  --line: rgba(240, 232, 214, .14);
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #555; }
+body { font-family: var(--f-display); color: var(--fg); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 154mm; height: 216mm; overflow: hidden; break-after: page; background: var(--ink); }
+.sheet:last-child { break-after: auto; }
+.grid { position: absolute; inset: 0; opacity: .45; background-image: linear-gradient(var(--line) .2mm, transparent .2mm), linear-gradient(90deg, var(--line) .2mm, transparent .2mm); background-size: 9mm 9mm; }
+.safe { position: absolute; inset: 10mm; display: flex; flex-direction: column; }   /* 3 mm de sangria + 7 mm de segurança */
+
+.eyebrow { font-family: var(--f-mono); font-size: 6.6pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 2.5mm; }
+.eyebrow::before { content: ""; width: 7mm; height: .3mm; background: var(--gold); }
+.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--gold); letter-spacing: -.01em; }
+p, li { font-size: 8.2pt; line-height: 1.42; color: var(--muted); }
+b, strong { color: var(--fg); font-weight: 600; }
+.gold-text { background: linear-gradient(180deg, #FFF3C9, var(--gold-hi) 20%, var(--gold) 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand { display: flex; align-items: center; gap: 2.5mm; }
+.brand img { width: 9mm; height: 9mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .35mm rgba(212, 175, 55, .85); }
+.brand b { font-weight: 700; font-variation-settings: "wdth" 120; letter-spacing: .08em; font-size: 10pt; }
+.brand b em { font-style: normal; color: var(--violet-2); font-weight: 500; }
+
+/* ======== FRENTE ======== */
+.front { background: radial-gradient(110mm 90mm at 60% 28%, rgba(124, 58, 237, .48), transparent 70%), radial-gradient(100mm 70mm at 50% 100%, rgba(212, 175, 55, .22), transparent 70%), var(--ink); }
+.photo { position: absolute; left: 0; right: 0; top: 14mm; height: 140mm; }
+.photo img { position: absolute; left: 50%; top: 0; height: 100%; translate: -50% 0;
+  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 40%, #000 45%, transparent 92%); mask-image: radial-gradient(ellipse 46% 50% at 50% 40%, #000 45%, transparent 92%); }
+.tags { position: absolute; inset: 0; z-index: 2; }
+.tag { position: absolute; display: inline-flex; align-items: center; gap: 1.6mm; padding: 1.4mm 2.6mm; border-radius: 10mm; font-size: 6.8pt; color: var(--fg);
+  background: rgba(20, 20, 22, .72); border: .25mm solid rgba(240, 232, 214, .22); }
+.tag i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--gold); box-shadow: 0 0 2mm rgba(212, 175, 55, .8); }
+.tag.v i { background: var(--violet-2); box-shadow: 0 0 2mm rgba(139, 92, 246, .8); }
+.top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+.top .eyebrow::before { display: none; }
+.word { position: relative; z-index: 3; margin-top: auto; line-height: .8; font-weight: 800; font-variation-settings: "wdth" 125; font-size: 58pt; letter-spacing: -.045em; display: flex; align-items: flex-start; }
+.word sup { font-size: .24em; color: var(--violet-2); letter-spacing: 0; margin: .3em 0 0 .1em; }
+.lead { position: relative; z-index: 3; margin-top: 4mm; }
+.lead .t { display: block; font-weight: 200; font-variation-settings: "wdth" 120; text-transform: uppercase; font-size: 18pt; line-height: 1; letter-spacing: -.01em; }
+.lead .serif { display: block; font-size: 22pt; line-height: 1.05; }
+.cta { position: relative; z-index: 3; margin-top: 5mm; display: grid; grid-template-columns: 1fr 26mm; gap: 4mm; align-items: center; padding: 3.5mm 3.5mm 3.5mm 5mm; border-radius: 4mm;
+  border: .35mm solid rgba(212, 175, 55, .7); background: rgba(10, 10, 10, .72); }
+.cta b { display: block; font-weight: 600; font-variation-settings: "wdth" 112; text-transform: uppercase; letter-spacing: .06em; font-size: 9pt; }
+.cta p { margin-top: 1mm; font-size: 7.6pt; }
+.cta .num { margin-top: 2mm; font-size: 12pt; font-weight: 600; color: var(--gold-hi); letter-spacing: .01em; }
+.tile { padding: 1.4mm; border-radius: 2mm; background: #F4F1EA; }
+.tile img { display: block; width: 100%; height: auto; }
+
+/* ======== VERSO ======== */
+.back { background: radial-gradient(90mm 70mm at 0% 0%, rgba(124, 58, 237, .26), transparent 70%), radial-gradient(90mm 70mm at 100% 100%, rgba(212, 175, 55, .14), transparent 70%), var(--coal); }
+.h2 { font-weight: 200; font-variation-settings: "wdth" 118; text-transform: uppercase; font-size: 20pt; line-height: .95; letter-spacing: -.02em; margin-top: 2.5mm; }
+.h2 .serif { font-size: 1.1em; }
+.svc { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+.svc li { list-style: none; display: grid; grid-template-columns: 7.5mm 1fr; gap: 2.4mm; align-items: start; padding: 2.4mm 0; border-top: .2mm solid var(--line); }
+.svc i { width: 7.5mm; height: 7.5mm; border-radius: 50%; display: grid; place-items: center; border: .25mm solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .06); }
+.svc i svg { width: 4mm; height: 4mm; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.svc b { display: block; font-weight: 500; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 7.4pt; letter-spacing: .01em; }
+.svc p { font-size: 6.9pt; line-height: 1.33; margin-top: .4mm; }
+.proj { margin-top: 6mm; display: grid; grid-template-columns: 56mm 1fr; gap: 5mm; align-items: center; }
+.fan { position: relative; height: 44mm; }
+.fan .ph { position: absolute; bottom: 0; left: calc(50% - 8.5mm); width: 17mm; border-radius: 2.8mm; padding: .6mm; background: linear-gradient(160deg, #2b2b30, #0c0c0e 40%, #18181b); box-shadow: 0 0 0 .2mm rgba(255,255,255,.1), 0 2mm 4mm rgba(0,0,0,.6); transform-origin: 50% 90mm; }
+.fan .ph img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 2.2mm; }
+.fan .ph.mid { box-shadow: 0 0 0 .3mm var(--gold), 0 0 6mm rgba(212, 175, 55, .35); }
+.proj-txt .big { font-weight: 300; font-variation-settings: "wdth" 115; text-transform: uppercase; font-size: 12pt; line-height: 1.05; }
+.proj-txt .big .gold-text { font-weight: 800; font-size: 1.5em; }
+.proj-txt p { margin-top: 2mm; font-size: 7.4pt; }
+.steps { margin-top: 6mm; display: flex; justify-content: space-between; gap: 1.5mm; position: relative; }
+.steps::before { content: ""; position: absolute; left: 4mm; right: 4mm; top: 3mm; height: .4mm; background: linear-gradient(90deg, var(--gold-hi), var(--gold) 60%, var(--violet-2)); }
+.steps li { list-style: none; position: relative; display: grid; justify-items: center; gap: 1.4mm; text-align: center; width: 20%; }
+.steps .n { width: 6mm; height: 6mm; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-mono); font-size: 5.4pt; font-weight: 500; color: var(--ink); background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #9c7a1c); }
+.steps b { font-size: 6.2pt; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
+.contact { margin-top: auto; display: grid; grid-template-columns: 1fr 28mm 28mm; gap: 4mm; align-items: end; padding-top: 4mm; border-top: .25mm solid rgba(212, 175, 55, .45); }
+.contact .q { font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 15pt; line-height: 1.02; }
+.contact .lines { margin-top: 2.5mm; display: grid; gap: .8mm; }
+.contact .lines p { font-size: 7.6pt; }
+.qr { display: grid; justify-items: center; gap: 1.2mm; }
+.qr span { font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-site" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="25" rx="2.5"/><path d="M6 15h36M18 40h12M24 34v6"/></symbol>
+  <symbol id="i-landing" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></symbol>
+  <symbol id="i-app" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 39h4"/><rect x="18" y="15" width="12" height="8" rx="1.5"/><path d="M18 28h12M18 32h8"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 48 48"><rect x="5" y="6" width="16" height="16" rx="2"/><rect x="27" y="6" width="16" height="10" rx="2"/><rect x="27" y="22" width="16" height="20" rx="2"/><rect x="5" y="28" width="16" height="14" rx="2"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 48 48"><path d="M24 4l3.6 11.4L39 19l-11.4 3.6L24 34l-3.6-11.4L9 19l11.4-3.6z"/><path d="M38 31l1.5 4.5L44 37l-4.5 1.5L38 43l-1.5-4.5L32 37l4.5-1.5z"/></symbol>
+  <symbol id="i-bio" viewBox="0 0 48 48"><path d="M20 28a8 8 0 0 0 11.3 0l6-6a8 8 0 0 0-11.3-11.3l-2.5 2.5"/><path d="M28 20a8 8 0 0 0-11.3 0l-6 6A8 8 0 0 0 22 37.3l2.5-2.5"/></symbol>
+</defs></svg>
+
+<!-- ================= FRENTE ================= -->
+<section class="sheet front">
+  <div class="grid"></div>
+  <div class="photo"><img src="../../../assets/img/raul.webp" alt=""></div>
+  <div class="tags">
+    <span class="tag" style="left:9mm;top:52mm"><i></i>Sites profissionais</span>
+    <span class="tag v" style="right:9mm;top:44mm"><i></i>Inteligência artificial</span>
+    <span class="tag v" style="left:7mm;top:84mm"><i></i>Aplicativos</span>
+    <span class="tag" style="right:8mm;top:78mm"><i></i>Sistemas de gestão</span>
+  </div>
+  <div class="safe">
+    <div class="top"><div class="brand"><img src="../../destaques/src/img/globo.jpg" alt=""><b>VELIDI<em>.AI</em></b></div><span class="eyebrow">Estúdio digital</span></div>
+    <div class="word"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
+    <p class="lead"><span class="t">Ideias grandes,</span><span class="serif">soluções que funcionam.</span></p>
+    <div class="cta">
+      <div><b>Tire sua ideia do papel</b><p>Sites, aplicativos, sistemas e IA para o seu negócio. Aponte a câmera e fale comigo no WhatsApp.</p><p class="num">(19) 98421-6068</p></div>
+      <div class="tile"><img src="qr-whats.svg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERSO ================= -->
+<section class="sheet back">
+  <div class="grid"></div>
+  <div class="safe">
+    <span class="eyebrow">Serviços</span>
+    <h2 class="h2">O que eu <span class="serif">construo</span></h2>
+    <ul class="svc">
+      <li><i><svg><use href="#i-site"/></svg></i><div><b>Sites profissionais</b><p>Presença que gera confiança e conquista clientes.</p></div></li>
+      <li><i><svg><use href="#i-landing"/></svg></i><div><b>Landing pages</b><p>Visitantes que viram contatos e clientes.</p></div></li>
+      <li><i><svg><use href="#i-app"/></svg></i><div><b>Aplicativos</b><p>Sua ideia em uma experiência útil e profissional.</p></div></li>
+      <li><i><svg><use href="#i-sistema"/></svg></i><div><b>Sistemas de gestão</b><p>Menos processos manuais no seu negócio.</p></div></li>
+      <li><i><svg><use href="#i-ia"/></svg></i><div><b>Inteligência artificial</b><p>Processos mais eficientes com IA.</p></div></li>
+      <li><i><svg><use href="#i-bio"/></svg></i><div><b>Bio sites</b><p>Tudo o que você oferece em um único link.</p></div></li>
+    </ul>
+
+    <div class="proj">
+      <div class="fan" id="fan"></div>
+      <div class="proj-txt"><p class="big"><span class="gold-text">11</span> projetos<br>no ar</p><p>Lojas, cardápios, sistemas de gestão, SaaS para oficinas, plataforma de ensino e sites para negócios locais. Veja todos pelo QR code.</p></div>
+    </div>
+
+    <ol class="steps">
+      <li><span class="n">01</span><b>Você conta a ideia</b></li>
+      <li><span class="n">02</span><b>Planejamos</b></li>
+      <li><span class="n">03</span><b>Eu desenvolvo</b></li>
+      <li><span class="n">04</span><b>Você testa</b></li>
+      <li><span class="n">05</span><b>Entrega</b></li>
+    </ol>
+
+    <div class="contact">
+      <div>
+        <p class="q">Vamos conversar?</p>
+        <div class="lines">
+          <p><b>(19) 98421-6068</b> · WhatsApp</p>
+          <p>ai.velidi@gmail.com</p>
+          <p>@rauul.vktor · Instagram</p>
+          <p>Valinhos, SP · atendimento em todo lugar</p>
+        </div>
+      </div>
+      <div class="qr"><div class="tile"><img src="qr-whats.svg" alt=""></div><span>WhatsApp</span></div>
+      <div class="qr"><div class="tile"><img src="qr-site.svg" alt=""></div><span>Portfólio</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const pick = ["rosedoces", "lacruz", "torven", "devcity", "jesuslives"];
+const fan = document.getElementById("fan");
+pick.forEach((k, i) => {
+  const d = document.createElement("div");
+  d.className = "ph" + (i === 2 ? " mid" : "");
+  d.style.transform = `rotate(${(i - 2) * 5}deg)` + (i === 2 ? " translateY(-2mm)" : "");
+  d.style.zIndex = i === 2 ? 9 : 5 - Math.abs(i - 2);
+  d.innerHTML = `<img src="../../../assets/projects/${k}-m.webp" alt="">`;
+  fan.appendChild(d);
+});
+</script>
+</body>
+</html>
