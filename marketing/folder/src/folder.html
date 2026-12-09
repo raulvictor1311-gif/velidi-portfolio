@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folder VELIDI.AI — A4 três dobras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Folder A4 deitado (297 × 210 mm), três dobras, frente e verso, com 3 mm de sangria em volta.
+ * Painéis: lado externo = aba (97) | verso (100) | capa (100); lado interno = 100 | 100 | 97.
+ * Margem de segurança: 6 mm do corte e 5 mm de cada dobra. Gere o PDF com render.js. */
+@page { size: 303mm 216mm; margin: 0; }
+:root {
+  --ink: #0A0A0A; --coal: #111113; --card: #1C1C1E; --fg: #F4F1EA; --muted: #B3ADA2; --dim: #7A756C;
+  --gold: #D4AF37; --gold-hi: #F3DC8B; --gold-lo: #8C6C16; --violet: #7C3AED; --violet-2: #8B5CF6;
+  --line: rgba(240, 232, 214, .14);
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bleed: 3mm;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #555; }
+body { font-family: var(--f-display); color: var(--fg); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 303mm; height: 216mm; overflow: hidden; break-after: page; background: var(--ink); }
+.sheet:last-child { break-after: auto; }
+.panel { position: absolute; top: 0; height: 216mm; overflow: hidden; }
+/* lado externo */
+.out .p1 { left: 0; width: calc(97mm + var(--bleed)); }
+.out .p2 { left: calc(97mm + var(--bleed)); width: 100mm; }
+.out .p3 { left: calc(197mm + var(--bleed)); width: calc(100mm + var(--bleed)); }
+/* lado interno */
+.ins .p4 { left: 0; width: calc(100mm + var(--bleed)); }
+.ins .p5 { left: calc(100mm + var(--bleed)); width: 100mm; }
+.ins .p6 { left: calc(200mm + var(--bleed)); width: calc(97mm + var(--bleed)); }
+/* área útil de cada painel (dentro da margem de segurança) */
+.safe { position: absolute; top: calc(var(--bleed) + 8mm); bottom: calc(var(--bleed) + 8mm); left: 7mm; right: 7mm; display: flex; flex-direction: column; }
+.p1 .safe, .p4 .safe { left: calc(var(--bleed) + 8mm); }
+.p3 .safe, .p6 .safe { right: calc(var(--bleed) + 8mm); }
+
+/* fundos */
+.bg-glow { position: absolute; inset: 0; pointer-events: none; }
+.grid { position: absolute; inset: 0; opacity: .45; background-image: linear-gradient(var(--line) .2mm, transparent .2mm), linear-gradient(90deg, var(--line) .2mm, transparent .2mm); background-size: 9mm 9mm; }
+.alt { background: var(--coal); }
+
+/* tipografia */
+.eyebrow { font-family: var(--f-mono); font-size: 6.6pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 2.5mm; }
+.eyebrow::before { content: ""; width: 7mm; height: .3mm; background: var(--gold); }
+.h2 { font-weight: 200; font-variation-settings: "wdth" 118; text-transform: uppercase; font-size: 21pt; line-height: .95; letter-spacing: -.02em; margin-top: 3mm; }
+.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--gold); letter-spacing: -.01em; }
+.h2 .serif { font-size: 1.1em; }
+p, li { font-size: 8.2pt; line-height: 1.45; color: var(--muted); }
+b, strong { color: var(--fg); font-weight: 600; }
+.rule { height: .3mm; background: linear-gradient(90deg, var(--violet-2), var(--gold)); width: 14mm; border-radius: 1mm; }
+.gold-text { background: linear-gradient(180deg, #FFF3C9, var(--gold-hi) 20%, var(--gold) 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ===== P3 CAPA ===== */
+.p3 { background: radial-gradient(90mm 80mm at 55% 30%, rgba(124, 58, 237, .45), transparent 70%), radial-gradient(80mm 60mm at 50% 100%, rgba(212, 175, 55, .22), transparent 70%), var(--ink); }
+.cover-photo { position: absolute; left: 0; right: 0; top: 18mm; height: 150mm; }
+.cover-photo img { position: absolute; left: 50%; top: 0; height: 100%; translate: -50% 0; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 40%, #000 45%, transparent 90%); mask-image: radial-gradient(ellipse 48% 52% at 50% 40%, #000 45%, transparent 90%); }
+.brand { display: flex; align-items: center; gap: 2.5mm; }
+.brand img { width: 9mm; height: 9mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .35mm rgba(212, 175, 55, .85); }
+.brand b { font-weight: 700; font-variation-settings: "wdth" 120; letter-spacing: .08em; font-size: 10pt; }
+.brand b em { font-style: normal; color: var(--violet-2); font-weight: 500; }
+.cover-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+.cover-top .eyebrow::before { display: none; }
+.cover-word { position: relative; z-index: 2; margin-top: auto; line-height: .8; font-weight: 800; font-variation-settings: "wdth" 125; font-size: 44pt; letter-spacing: -.045em; display: flex; align-items: flex-start; }
+.cover-word sup { font-size: .24em; color: var(--violet-2); letter-spacing: 0; margin: .3em 0 0 .1em; }
+.cover-lead { position: relative; z-index: 2; margin-top: 4mm; }
+.cover-lead .t { display: block; font-weight: 200; font-variation-settings: "wdth" 120; text-transform: uppercase; font-size: 15pt; line-height: 1; letter-spacing: -.01em; }
+.cover-lead .serif { display: block; font-size: 18pt; line-height: 1.05; }
+.cover-sub { position: relative; z-index: 2; margin-top: 4mm; display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+/* ===== P2 VERSO / CONTATO ===== */
+.p2 { background: radial-gradient(70mm 60mm at 50% 0%, rgba(124, 58, 237, .25), transparent 70%), var(--coal); }
+.contact-q { font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 21pt; line-height: 1.02; margin-top: 4mm; }
+.direct { margin-top: 4mm; font-size: 8.4pt; }
+.chan { margin-top: 6mm; display: grid; gap: 2.6mm; }
+.chan div { display: grid; grid-template-columns: 18mm 1fr; align-items: baseline; border-bottom: .2mm solid var(--line); padding-bottom: 2.2mm; }
+.chan span { font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.chan b { font-size: 9.2pt; font-weight: 500; }
+.qrs { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.qr { display: grid; justify-items: center; gap: 2mm; text-align: center; }
+.qr .tile { width: 33mm; height: 33mm; padding: 2mm; border-radius: 3mm; background: #F4F1EA; box-shadow: 0 0 0 .35mm var(--gold); }
+.qr .tile img { width: 100%; height: 100%; display: block; }
+.qr p { font-size: 6.8pt; line-height: 1.3; }
+.qr p b { display: block; font-family: var(--f-mono); font-size: 6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.where { margin-top: 5mm; text-align: center; font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+
+/* ===== P1 ABA / PARA QUEM ===== */
+.p1 { background: radial-gradient(80mm 70mm at 30% 100%, rgba(212, 175, 55, .16), transparent 70%), var(--ink); }
+.who { margin-top: 5mm; display: grid; gap: 2.4mm; }
+.who li { list-style: none; display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; align-items: start; }
+.who li i { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; border: .25mm solid rgba(212, 175, 55, .6); }
+.who li i svg { width: 3.8mm; height: 3.8mm; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.who li b { display: block; font-size: 8.6pt; }
+.phones { position: relative; margin-top: auto; height: 62mm; }
+.phones .ph { position: absolute; bottom: 2mm; width: 22mm; border-radius: 3.6mm; padding: .8mm; background: linear-gradient(160deg, #2b2b30, #0c0c0e 40%, #18181b); box-shadow: 0 0 0 .2mm rgba(255,255,255,.1), 0 3mm 6mm rgba(0,0,0,.6); transform-origin: 50% 130mm; }
+.phones .ph img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 2.9mm; }
+.phones .ph.mid { box-shadow: 0 0 0 .3mm var(--gold), 0 0 8mm rgba(212, 175, 55, .35); }
+
+/* ===== P4 SOBRE + PROCESSO ===== */
+.p4 { background: radial-gradient(70mm 60mm at 0% 0%, rgba(124, 58, 237, .22), transparent 70%), var(--ink); }
+.about { margin-top: 4mm; display: grid; gap: 2.4mm; }
+.quote { font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 13pt; line-height: 1.1; border-left: .35mm solid var(--gold); padding-left: 3mm; margin: 1mm 0; }
+.steps-h { margin-top: auto; margin-bottom: 3.5mm; }
+.steps { position: relative; display: grid; gap: 2.6mm; }
+.steps::before { content: ""; position: absolute; left: 3.4mm; top: 3mm; bottom: 3mm; width: .45mm; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--violet-2)); }
+.steps li { list-style: none; position: relative; display: grid; grid-template-columns: 7mm 1fr; gap: 3mm; align-items: start; }
+.steps .n { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-mono); font-size: 6pt; font-weight: 500; color: var(--ink); background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #9c7a1c); }
+.steps b { display: block; font-weight: 500; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 7.6pt; letter-spacing: .02em; }
+.steps p { font-size: 7.2pt; line-height: 1.35; }
+
+/* ===== P5 SERVIÇOS ===== */
+.p5 { background: var(--coal); }
+.svc { margin-top: 5mm; display: grid; gap: 0; border-top: .2mm solid var(--line); }
+.svc li { list-style: none; display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; padding: 3.1mm 0; border-bottom: .2mm solid var(--line); }
+.svc i { width: 9mm; height: 9mm; border-radius: 50%; display: grid; place-items: center; border: .25mm solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .06); }
+.svc i svg { width: 4.8mm; height: 4.8mm; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc b { display: block; font-weight: 500; font-variation-settings: "wdth" 115; text-transform: uppercase; font-size: 8.4pt; letter-spacing: .01em; }
+.svc p { font-size: 7.4pt; line-height: 1.38; margin-top: .6mm; }
+.svc-foot { margin-top: auto; font-size: 7.4pt; }
+
+/* ===== P6 PROJETOS ===== */
+.p6 { background: radial-gradient(80mm 70mm at 100% 100%, rgba(124, 58, 237, .28), transparent 70%), var(--ink); }
+.proj { margin-top: 4mm; display: grid; border-top: .2mm solid var(--line); }
+.proj li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; padding: 1.75mm 0; border-bottom: .2mm solid var(--line); }
+.proj b { font-size: 8pt; font-weight: 500; white-space: nowrap; }
+.proj span { font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); text-align: right; }
+.proj-cta { margin-top: auto; display: grid; grid-template-columns: 24mm 1fr; gap: 3.5mm; align-items: center; padding: 3.5mm; border-radius: 3mm; border: .3mm solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .05); }
+.proj-cta .tile { width: 24mm; height: 24mm; padding: 1.4mm; border-radius: 2mm; background: #F4F1EA; }
+.proj-cta .tile img { width: 100%; height: 100%; display: block; }
+.proj-cta p { font-size: 7.4pt; line-height: 1.35; }
+.proj-cta p b { display: block; font-size: 9pt; margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-site" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="25" rx="2.5"/><path d="M6 15h36M18 40h12M24 34v6"/></symbol>
+  <symbol id="i-landing" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></symbol>
+  <symbol id="i-app" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 39h4"/><rect x="18" y="15" width="12" height="8" rx="1.5"/><path d="M18 28h12M18 32h8"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 48 48"><rect x="5" y="6" width="16" height="16" rx="2"/><rect x="27" y="6" width="16" height="10" rx="2"/><rect x="27" y="22" width="16" height="20" rx="2"/><rect x="5" y="28" width="16" height="14" rx="2"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 48 48"><path d="M24 4l3.6 11.4L39 19l-11.4 3.6L24 34l-3.6-11.4L9 19l11.4-3.6z"/><path d="M38 31l1.5 4.5L44 37l-4.5 1.5L38 43l-1.5-4.5L32 37l4.5-1.5z"/></symbol>
+  <symbol id="i-bio" viewBox="0 0 48 48"><path d="M20 28a8 8 0 0 0 11.3 0l6-6a8 8 0 0 0-11.3-11.3l-2.5 2.5"/><path d="M28 20a8 8 0 0 0-11.3 0l-6 6A8 8 0 0 0 22 37.3l2.5-2.5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 48 48"><path d="M6 18l4-10h28l4 10M6 18h36"/><path d="M9 23v18h30V23M20 41V31h8v10"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></symbol>
+  <symbol id="i-carrinho" viewBox="0 0 48 48"><path d="M5 7h6l5 24h22l4-16H13"/><circle cx="19" cy="39" r="3"/><circle cx="35" cy="39" r="3"/></symbol>
+  <symbol id="i-ideia" viewBox="0 0 48 48"><path d="M17 34h14M19 40h10"/><path d="M24 6a12 12 0 0 0-7 21.8c1.3 1 2 2.4 2 4V34h10v-2.2c0-1.6.7-3 2-4A12 12 0 0 0 24 6z"/></symbol>
+</defs></svg>
+
+<!-- ================= LADO EXTERNO: aba | verso | capa ================= -->
+<section class="sheet out">
+
+  <!-- P1 · aba que dobra para dentro -->
+  <div class="panel p1"><div class="grid"></div><div class="safe">
+    <span class="eyebrow">Para quem é</span>
+    <h2 class="h2">Seu negócio <span class="serif">no digital</span></h2>
+    <ul class="who">
+      <li><i><svg><use href="#i-loja"/></svg></i><div><b>Negócios locais</b><p>Academias, cafés, estúdios e oficinas que querem ser encontrados.</p></div></li>
+      <li><i><svg><use href="#i-pessoa"/></svg></i><div><b>Profissionais autônomos</b><p>Uma página profissional com agenda e contato.</p></div></li>
+      <li><i><svg><use href="#i-carrinho"/></svg></i><div><b>Lojas e vendas online</b><p>Catálogo e pedido direto pelo WhatsApp.</p></div></li>
+      <li><i><svg><use href="#i-ideia"/></svg></i><div><b>Quem tem uma ideia</b><p>Do papel para um app ou sistema que funciona.</p></div></li>
+    </ul>
+    <div class="phones" id="phones"></div>
+  </div></div>
+
+  <!-- P2 · verso (contato) -->
+  <div class="panel p2"><div class="safe">
+    <span class="eyebrow">Contato</span>
+    <p class="contact-q">Vamos tirar sua ideia do papel?</p>
+    <p class="direct">Conversa direta comigo, do primeiro contato à entrega, <b>sem intermediário e sem ruído.</b></p>
+    <div class="chan">
+      <div><span>WhatsApp</span><b>(19) 98421-6068</b></div>
+      <div><span>E-mail</span><b>ai.velidi@gmail.com</b></div>
+      <div><span>Instagram</span><b>@rauul.vktor</b></div>
+      <div><span>Portfólio</span><b>velidi-portfolio.vercel.app</b></div>
+    </div>
+    <div class="qrs">
+      <div class="qr"><div class="tile"><img src="qr-whats.svg" alt=""></div><p><b>WhatsApp</b>Aponte a câmera e fale comigo</p></div>
+      <div class="qr"><div class="tile"><img src="qr-site.svg" alt=""></div><p><b>Portfólio</b>Veja os projetos no ar</p></div>
+    </div>
+    <p class="where">Valinhos, SP · atendimento em todo lugar</p>
+  </div></div>
+
+  <!-- P3 · capa -->
+  <div class="panel p3"><div class="grid"></div>
+    <div class="cover-photo"><img src="../../../assets/img/raul.webp" alt=""></div>
+    <div class="safe">
+      <div class="cover-top"><div class="brand"><img src="../../destaques/src/img/globo.jpg" alt=""><b>VELIDI<em>.AI</em></b></div><span class="eyebrow">Estúdio digital</span></div>
+      <div class="cover-word"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
+      <p class="cover-lead"><span class="t">Ideias grandes,</span><span class="serif">soluções que funcionam.</span></p>
+      <div class="cover-sub"><span>Raul Victor</span><span>Sites · Apps · Sistemas · IA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LADO INTERNO ================= -->
+<section class="sheet ins">
+
+  <!-- P4 · sobre + processo -->
+  <div class="panel p4"><div class="grid"></div><div class="safe">
+    <span class="eyebrow">Sobre</span>
+    <h2 class="h2">Visão <span class="serif">&amp;</span> execução</h2>
+    <div class="about">
+      <p>Sou <b>Raul Victor</b>, desenvolvedor e web designer. Uso ferramentas modernas e IA para transformar ideias em produtos <b>úteis, organizados e visualmente profissionais.</b></p>
+      <p>Entendo o problema antes de pensar na tecnologia, e você fala direto comigo, do primeiro contato à entrega.</p>
+      <p class="quote">“Uma boa ideia não precisa ficar apenas no papel.”</p>
+    </div>
+    <p class="eyebrow steps-h">Como eu trabalho</p>
+    <ol class="steps">
+      <li><span class="n">01</span><div><b>Você me conta sua ideia</b><p>O que precisa e qual problema quer resolver.</p></div></li>
+      <li><span class="n">02</span><div><b>Planejamos a solução</b><p>Uma estrutura clara, viável e alinhada ao objetivo.</p></div></li>
+      <li><span class="n">03</span><div><b>Crio e desenvolvo</b><p>Interface e funcionalidades modernas, com IA quando faz sentido.</p></div></li>
+      <li><span class="n">04</span><div><b>Você testa</b><p>Ajustamos juntos cada detalhe.</p></div></li>
+      <li><span class="n">05</span><div><b>Entrega</b><p>Pronto para usar e evoluir.</p></div></li>
+    </ol>
+  </div></div>
+
+  <!-- P5 · serviços -->
+  <div class="panel p5"><div class="safe">
+    <span class="eyebrow">Serviços</span>
+    <h2 class="h2">O que eu <span class="serif">construo</span></h2>
+    <ul class="svc">
+      <li><i><svg><use href="#i-site"/></svg></i><div><b>Sites profissionais</b><p>Presença digital que gera confiança e conquista clientes.</p></div></li>
+      <li><i><svg><use href="#i-landing"/></svg></i><div><b>Landing pages</b><p>Páginas que transformam visitantes em contatos e clientes.</p></div></li>
+      <li><i><svg><use href="#i-app"/></svg></i><div><b>Aplicativos</b><p>Sua ideia em uma experiência digital útil e profissional.</p></div></li>
+      <li><i><svg><use href="#i-sistema"/></svg></i><div><b>Sistemas de gestão</b><p>Organize o negócio e reduza processos manuais.</p></div></li>
+      <li><i><svg><use href="#i-ia"/></svg></i><div><b>Inteligência artificial</b><p>Processos mais eficientes com IA no seu produto.</p></div></li>
+      <li><i><svg><use href="#i-bio"/></svg></i><div><b>Bio sites</b><p>Tudo o que você oferece em um único link.</p></div></li>
+    </ul>
+    <p class="svc-foot">Orçamento sem compromisso, a partir da sua ideia: <b>(19) 98421-6068</b></p>
+  </div></div>
+
+  <!-- P6 · projetos -->
+  <div class="panel p6"><div class="grid"></div><div class="safe">
+    <span class="eyebrow">Projetos no ar</span>
+    <h2 class="h2">Na <span class="serif">prática</span></h2>
+    <ul class="proj" id="projlist"></ul>
+    <div class="proj-cta"><div class="tile"><img src="qr-site.svg" alt=""></div><p><b>Veja todos funcionando</b>Aponte a câmera para abrir o portfólio com cada projeto.</p></div>
+  </div></div>
+</section>
+
+<script>
+/* lista de projetos = a mesma do portfólio */
+const PROJ = [
+  ["Finlux", "Finanças · IA", "finlux"], ["Maná Café", "Cardápio digital", "mana"], ["Minha Rotina", "App · Hábitos", "rotina"],
+  ["DNA CT", "Site", "dnact"], ["Rose Doces", "Gestão · IA", "rosedoces"], ["TORVEN Oficinas", "SaaS · Oficinas", "torven"],
+  ["DEV CITY", "Ensino · Jogo", "devcity"], ["Conexão Divina", "Landing page", "mapas"], ["Studio Lumière", "Conceitual · Bio site", "lumiere"],
+  ["La Cruz", "Site · Automotivo", "lacruz"], ["Jesus Lives", "Loja virtual", "jesuslives"],
+];
+document.getElementById("projlist").innerHTML = PROJ.map(([n, c]) => `<li><b>${n}</b><span>${c}</span></li>`).join("");
+/* leque de celulares na aba */
+const pick = ["rosedoces", "lacruz", "torven", "devcity", "jesuslives"];
+const wrap = document.getElementById("phones");
+pick.forEach((k, i) => {
+  const d = document.createElement("div");
+  const a = (i - 2) * 6.5;
+  d.className = "ph" + (i === 2 ? " mid" : "");
+  d.style.left = `calc(50% - 11mm)`;
+  d.style.transform = `rotate(${a}deg)` + (i === 2 ? " translateY(-3mm)" : "");
+  d.style.zIndex = i === 2 ? 9 : 5 - Math.abs(i - 2);
+  d.innerHTML = `<img src="../../../assets/projects/${k}-m.webp" alt="">`;
+  wrap.appendChild(d);
+});
+</script>
+</body>
+</html>
