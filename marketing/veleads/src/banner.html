@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>VELEADS — banners</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Dois banners: feed 4:5 (1080 × 1350) e story 9:16 (1080 × 1920). render.js exporta cada .art como PNG. */
+:root { --ink: #0B0F14; --ink2: #121821; --lime: #C6F432; --muted: #A9B2BE; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #333; font-family: Inter, system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; display: grid; gap: 40px; padding: 40px; justify-content: start; }
+.art { position: relative; width: 1080px; overflow: hidden; background: radial-gradient(900px 700px at 90% 10%, rgba(198,244,50,.16), transparent 70%), radial-gradient(700px 700px at 0% 100%, rgba(198,244,50,.07), transparent 70%), var(--ink); }
+.feed { height: 1350px; } .story { height: 1920px; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 72px 72px; }
+.d { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; letter-spacing: -.035em; }
+.lime { color: var(--lime); }
+.logo { display: flex; align-items: center; gap: 16px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 40px; letter-spacing: .01em; }
+.logo i { width: 58px; height: 58px; border-radius: 15px; background: var(--lime); display: grid; place-items: center; }
+.logo i svg { width: 30px; height: 30px; stroke: var(--ink); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pill { font-size: 24px; font-weight: 600; color: var(--lime); background: rgba(198,244,50,.1); border: 1.5px solid rgba(198,244,50,.35); padding: 11px 22px; border-radius: 99px; white-space: nowrap; }
+.top { position: absolute; left: 72px; right: 72px; top: 72px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.phone { position: absolute; border-radius: 64px; padding: 15px; background: linear-gradient(150deg, #2a2f36, #0a0c10 45%, #1b2027); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 50px 100px rgba(0,0,0,.6), 0 0 120px rgba(198,244,50,.14); z-index: 2; }
+.phone .scr { width: 100%; height: 100%; border-radius: 50px; overflow: hidden; position: relative; background: #000; }
+.phone img { width: 100%; display: block; }
+.phone .notch { position: absolute; left: 50%; top: 26px; width: 140px; height: 38px; margin-left: -70px; background: #000; border-radius: 30px; }
+.card { position: absolute; z-index: 4; background: #fff; color: var(--ink); border-radius: 26px; padding: 24px 28px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.card b { display: block; font-size: 28px; font-weight: 700; }
+.tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.tag { font-size: 21px; font-weight: 600; padding: 7px 15px; border-radius: 99px; }
+.t-star { background: #FFF6E5; color: #C2410C; } .t-site { background: #ECFCCB; color: #1A2E05; } .t-op { background: #D1FAE5; color: #065F46; }
+.bubble { position: absolute; z-index: 4; background: #005C4B; border-radius: 26px 6px 26px 26px; padding: 22px 26px 38px; font-size: 25px; line-height: 1.4; color: #E9EDEF; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.bubble u { color: #53BDEB; text-decoration: none; }
+.bubble .tm { position: absolute; right: 20px; bottom: 10px; font-size: 18px; color: #8FCDC0; }
+.cta { display: inline-flex; align-items: center; gap: 16px; background: var(--lime); color: var(--ink); border-radius: 26px; padding: 28px 44px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 42px; box-shadow: 0 0 80px rgba(198,244,50,.35); }
+.url { font-size: 34px; font-weight: 600; }
+.fine { font-size: 24px; color: var(--muted); }
+.steps { display: flex; gap: 14px; flex-wrap: wrap; }
+.steps span { font-size: 24px; font-weight: 600; padding: 12px 20px; border-radius: 99px; background: var(--ink2); border: 1.5px solid rgba(255,255,255,.1); }
+.steps span b { color: var(--lime); margin-right: 8px; }
+.note { position: absolute; font-size: 18px; color: rgba(255,255,255,.3); }
+
+/* FEED */
+.feed h1 { position: absolute; left: 72px; top: 185px; width: 600px; font-size: 76px; line-height: .98; }
+.feed .lead { position: absolute; left: 72px; top: 530px; width: 520px; font-size: 28px; line-height: 1.4; color: #C9D0DA; }
+.feed .phone { right: 60px; top: 200px; width: 380px; height: 790px; transform: rotate(4deg); }
+.feed .card { left: 72px; top: 760px; width: 560px; }
+.feed .bubble { left: 420px; top: 965px; width: 590px; font-size: 23px; }
+.feed .bottom { position: absolute; left: 72px; right: 72px; bottom: 70px; display: flex; align-items: center; justify-content: space-between; }
+.feed .bottom div { display: grid; gap: 8px; text-align: right; }
+.feed .note { left: 72px; bottom: 24px; }
+
+/* STORY */
+.story h1 { position: absolute; left: 72px; right: 72px; top: 210px; font-size: 104px; line-height: .97; }
+.story .lead { position: absolute; left: 72px; right: 72px; top: 470px; font-size: 34px; line-height: 1.4; color: #C9D0DA; }
+.story .steps { position: absolute; left: 72px; right: 72px; top: 640px; }
+.story .phone { left: 50%; margin-left: -10px; top: 860px; width: 390px; height: 810px; transform: rotate(5deg); }
+.story .card { left: 60px; top: 930px; width: 520px; }
+.story .bubble { left: 60px; top: 1190px; width: 560px; }
+.story .bottom { position: absolute; left: 72px; width: 430px; top: 1460px; display: grid; gap: 14px; justify-items: start; z-index: 5; }
+.story .note { left: 0; right: 0; text-align: center; bottom: 30px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="v" viewBox="0 0 24 24"><path d="M5 5l7 14 7-14"/></symbol></defs></svg>
+
+<!-- FEED 4:5 -->
+<section class="art feed" id="feed"><div class="grid"></div>
+  <div class="top"><div class="logo"><i><svg><use href="#v"/></svg></i>VELEADS</div><span class="pill">Beta aberto · grátis</span></div>
+  <h1 class="d">Clientes locais no seu WhatsApp, <span class="lime">com um site já pronto.</span></h1>
+  <p class="lead">Encontra negócios sem site no mapa, cria uma prévia de site para cada um e escreve a primeira mensagem. <b>Você só aprova e envia.</b></p>
+  <div class="phone"><div class="scr"><span class="notch"></span><img src="img/site-odonto.jpg" alt=""></div></div>
+  <div class="card"><b>Sorriso Claro Odontologia</b><div class="tags"><span class="tag t-star">★ 4,9 (142)</span><span class="tag t-site">Sem site</span><span class="tag t-op">Oportunidade alta</span></div></div>
+  <div class="bubble">Oi, tudo bem? Vi a Sorriso Claro no Google, nota 4,9 aqui em Campinas. Não achei um site de vocês, então montei uma prévia: <u>veleads.vercel.app/s/…</u><span class="tm">09:41 ✓✓</span></div>
+  <div class="bottom"><span class="cta">Testar grátis →</span><div><span class="url">veleads.vercel.app</span><span class="fine">Sem cartão · Sem conectar seu número</span></div></div>
+  <p class="note">Empresa fictícia do painel de demonstração</p>
+</section>
+
+<!-- STORY 9:16 -->
+<section class="art story" id="story"><div class="grid"></div>
+  <div class="top"><div class="logo"><i><svg><use href="#v"/></svg></i>VELEADS</div><span class="pill">Beta aberto · grátis</span></div>
+  <h1 class="d">Seu próximo cliente já está <span class="lime">no mapa.</span></h1>
+  <p class="lead">O VELEADS encontra negócios sem site, cria uma prévia de site para cada um e escreve a primeira mensagem. <b>Você só aprova e envia.</b></p>
+  <div class="steps"><span><b>1</b>Busque no mapa</span><span><b>2</b>Site pronto</span><span><b>3</b>Mensagem pronta</span><span><b>4</b>Seu WhatsApp</span></div>
+  <div class="phone"><div class="scr"><span class="notch"></span><img src="img/site-odonto.jpg" alt=""></div></div>
+  <div class="card"><b>Sorriso Claro Odontologia</b><div class="tags"><span class="tag t-star">★ 4,9 (142)</span><span class="tag t-site">Sem site</span><span class="tag t-op">Oportunidade alta</span></div></div>
+  <div class="bubble">Oi, tudo bem? Vi a Sorriso Claro no Google, nota 4,9 aqui em Campinas. Montei uma prévia de site para vocês: <u>veleads.vercel.app/s/…</u><span class="tm">09:41 ✓✓</span></div>
+  <div class="bottom"><span class="cta">Testar grátis →</span><span class="url">veleads.vercel.app</span><span class="fine">Sem cartão · Sem conectar seu número · Nenhuma mensagem sai sem sua aprovação</span></div>
+  <p class="note">Empresa fictícia do painel de demonstração</p>
+</section>
+</body>
+</html>
