@@ -71,67 +71,93 @@ b, strong { color: var(--fg); font-weight: 600; }
 .cover-lead .serif { display: block; font-size: 18pt; line-height: 1.05; }
 .cover-sub { position: relative; z-index: 2; margin-top: 4mm; display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 
-/* ===== P2 VERSO / CONTATO ===== */
-.p2 { background: radial-gradient(70mm 60mm at 50% 0%, rgba(124, 58, 237, .25), transparent 70%), var(--coal); }
-.contact-q { font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 21pt; line-height: 1.02; margin-top: 4mm; }
-.direct { margin-top: 4mm; font-size: 8.4pt; }
-.chan { margin-top: 6mm; display: grid; gap: 2.6mm; }
-.chan div { display: grid; grid-template-columns: 18mm 1fr; align-items: baseline; border-bottom: .2mm solid var(--line); padding-bottom: 2.2mm; }
-.chan span { font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-.chan b { font-size: 9.2pt; font-weight: 500; }
-.qrs { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-.qr { display: grid; justify-items: center; gap: 2mm; text-align: center; }
-.qr .tile { width: 33mm; height: 33mm; padding: 2mm; border-radius: 3mm; background: #F4F1EA; box-shadow: 0 0 0 .35mm var(--gold); }
-.qr .tile img { width: 100%; height: 100%; display: block; }
-.qr p { font-size: 6.8pt; line-height: 1.3; }
-.qr p b { display: block; font-family: var(--f-mono); font-size: 6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-.where { margin-top: 5mm; text-align: center; font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+/* acentos diagonais (como nas referências), nas cores da marca */
+.corner { position: absolute; width: 46mm; height: 46mm; pointer-events: none; z-index: 1; }
+.corner.br { right: 0; bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, rgba(124,58,237,.0) 0%, rgba(124,58,237,.55) 60%, var(--violet)); }
+.corner.br::after { content: ""; position: absolute; inset: 0; clip-path: polygon(100% 38%, 100% 100%, 38% 100%); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); }
+.corner.bl { left: 0; bottom: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); background: linear-gradient(225deg, rgba(212,175,55,0), rgba(212,175,55,.35)); }
+.corner.tr { right: 0; top: 0; width: 30mm; height: 30mm; clip-path: polygon(0 0, 100% 0, 100% 100%); background: linear-gradient(225deg, rgba(124,58,237,.6), rgba(124,58,237,0)); }
+.ico { border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #26262a, var(--card) 60%, #111113); box-shadow: 0 0 0 .3mm rgba(212,175,55,.7), 0 1.5mm 4mm rgba(0,0,0,.5); }
+.ico svg { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; }
 
-/* ===== P1 ABA / PARA QUEM ===== */
+/* ===== P2 VERSO / CONTATO (logo + canais, como na referência) ===== */
+.p2 { background: radial-gradient(80mm 70mm at 50% 22%, rgba(124, 58, 237, .32), transparent 70%), var(--coal); }
+.p2 .safe { align-items: stretch; }
+.logo-big { display: grid; justify-items: center; text-align: center; margin-top: 2mm; }
+.logo-big img { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .45mm var(--gold), 0 0 10mm rgba(212,175,55,.35); }
+.logo-big .w { margin-top: 4mm; font-weight: 800; font-variation-settings: "wdth" 125; font-size: 25pt; letter-spacing: -.04em; line-height: .85; display: flex; align-items: flex-start; }
+.logo-big .w sup { font-size: .32em; color: var(--violet-2); letter-spacing: 0; margin: .25em 0 0 .08em; }
+.logo-big .s { margin-top: 2.5mm; font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 12pt; line-height: 1.05; }
+.logo-big .rule { margin-top: 4mm; }
+.chan { margin-top: 7mm; display: grid; gap: 4.2mm; }
+.chan > div { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: center; }
+.chan .ico { width: 9mm; height: 9mm; }
+.chan .ico svg { width: 4mm; height: 4mm; stroke-width: 1.8; }
+.chan span { display: block; font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.chan b { display: block; font-size: 9.4pt; font-weight: 500; line-height: 1.15; }
+.qrs { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; padding-top: 4mm; border-top: .2mm solid var(--line); }
+.qr { display: grid; justify-items: center; gap: 1.6mm; text-align: center; }
+.qr .tile { width: 31mm; height: 31mm; padding: 1.8mm; border-radius: 2.6mm; background: #F4F1EA; box-shadow: 0 0 0 .35mm var(--gold); }
+.qr .tile img { width: 100%; height: 100%; display: block; }
+.qr p { font-size: 6.6pt; line-height: 1.3; }
+.qr p b { display: block; font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.where { margin-top: 3.5mm; text-align: center; font-family: var(--f-mono); font-size: 5.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+
+/* ===== P1 ABA / QUEM SOU + MISSÃO + VISÃO ===== */
 .p1 { background: radial-gradient(80mm 70mm at 30% 100%, rgba(212, 175, 55, .16), transparent 70%), var(--ink); }
-.who { margin-top: 5mm; display: grid; gap: 2.4mm; }
-.who li { list-style: none; display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; align-items: start; }
-.who li i { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; border: .25mm solid rgba(212, 175, 55, .6); }
-.who li i svg { width: 3.8mm; height: 3.8mm; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.who li b { display: block; font-size: 8.6pt; }
-.phones { position: relative; margin-top: auto; height: 62mm; }
-.phones .ph { position: absolute; bottom: 2mm; width: 22mm; border-radius: 3.6mm; padding: .8mm; background: linear-gradient(160deg, #2b2b30, #0c0c0e 40%, #18181b); box-shadow: 0 0 0 .2mm rgba(255,255,255,.1), 0 3mm 6mm rgba(0,0,0,.6); transform-origin: 50% 130mm; }
-.phones .ph img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 2.9mm; }
+.bio { margin-top: 4mm; display: grid; gap: 2mm; }
+.mv { margin-top: 7mm; display: grid; gap: 6mm; }
+.mv > div { display: grid; grid-template-columns: 12mm 1fr; gap: 3mm; align-items: start; }
+.mv .ico { width: 12mm; height: 12mm; }
+.mv .ico svg { width: 5mm; height: 5mm; stroke-width: 1.7; }
+.mv h3 { font-weight: 600; font-variation-settings: "wdth" 118; text-transform: uppercase; font-size: 10pt; letter-spacing: .04em; color: var(--gold); margin-bottom: .8mm; }
+.mv p { font-size: 8.2pt; line-height: 1.42; }
+.phones { position: relative; z-index: 2; margin-top: auto; height: 68mm; }
+.phones .ph { position: absolute; bottom: 0; width: 24mm; border-radius: 3.8mm; padding: .7mm; background: linear-gradient(160deg, #2b2b30, #0c0c0e 40%, #18181b); box-shadow: 0 0 0 .2mm rgba(255,255,255,.1), 0 3mm 6mm rgba(0,0,0,.6); transform-origin: 50% 120mm; }
+.phones .ph img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 2.6mm; }
 .phones .ph.mid { box-shadow: 0 0 0 .3mm var(--gold), 0 0 8mm rgba(212, 175, 55, .35); }
 
-/* ===== P4 SOBRE + PROCESSO ===== */
+/* ===== P4 VALORES (pilares) + CITAÇÃO ===== */
 .p4 { background: radial-gradient(70mm 60mm at 0% 0%, rgba(124, 58, 237, .22), transparent 70%), var(--ink); }
-.about { margin-top: 4mm; display: grid; gap: 2.4mm; }
-.quote { font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 13pt; line-height: 1.1; border-left: .35mm solid var(--gold); padding-left: 3mm; margin: 1mm 0; }
-.steps-h { margin-top: auto; margin-bottom: 3.5mm; }
-.steps { position: relative; display: grid; gap: 2.6mm; }
-.steps::before { content: ""; position: absolute; left: 3.4mm; top: 3mm; bottom: 3mm; width: .45mm; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--violet-2)); }
-.steps li { list-style: none; position: relative; display: grid; grid-template-columns: 7mm 1fr; gap: 3mm; align-items: start; }
-.steps .n { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-mono); font-size: 6pt; font-weight: 500; color: var(--ink); background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #9c7a1c); }
-.steps b { display: block; font-weight: 500; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 7.6pt; letter-spacing: .02em; }
-.steps p { font-size: 7.2pt; line-height: 1.35; }
+.pillars { margin: 4mm 0 6mm; flex: 1; display: grid; align-content: space-evenly; }
+.pillars li { list-style: none; display: grid; grid-template-columns: 15mm 1fr; gap: 4mm; align-items: center; padding: 4.5mm 0; border-bottom: .2mm solid var(--line); }
+.pillars li:last-child { border-bottom: 0; }
+.pillars .ico { width: 15mm; height: 15mm; }
+.pillars .ico svg { width: 6.4mm; height: 6.4mm; stroke-width: 1.6; }
+.pillars b { display: block; font-weight: 600; font-variation-settings: "wdth" 118; text-transform: uppercase; font-size: 9.2pt; letter-spacing: .03em; color: var(--gold); }
+.pillars p { font-size: 8pt; line-height: 1.38; margin-top: .6mm; }
+.quote-box { position: relative; margin-top: auto; padding: 6mm 5mm 5mm; border-radius: 3mm; background: linear-gradient(160deg, rgba(124,58,237,.35), rgba(28,28,30,.9) 55%); box-shadow: inset 0 0 0 .3mm rgba(212,175,55,.45); overflow: hidden; }
+.quote-box .qm { position: absolute; top: 0; left: 4mm; font-family: var(--f-serif); font-size: 46pt; line-height: 1; color: var(--gold); }
+.quote-box p { position: relative; font-size: 10.5pt; line-height: 1.4; color: var(--fg); margin-top: 3mm; }
+.quote-box p .serif { font-size: 1.25em; }
+.quote-box small { display: block; margin-top: 2.5mm; font-family: var(--f-mono); font-size: 5.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 
-/* ===== P5 SERVIÇOS ===== */
+/* ===== P5 SERVIÇOS (áreas de atuação) ===== */
 .p5 { background: var(--coal); }
-.svc { margin-top: 5mm; display: grid; gap: 0; border-top: .2mm solid var(--line); }
-.svc li { list-style: none; display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; padding: 3.1mm 0; border-bottom: .2mm solid var(--line); }
-.svc i { width: 9mm; height: 9mm; border-radius: 50%; display: grid; place-items: center; border: .25mm solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .06); }
-.svc i svg { width: 4.8mm; height: 4.8mm; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.svc b { display: block; font-weight: 500; font-variation-settings: "wdth" 115; text-transform: uppercase; font-size: 8.4pt; letter-spacing: .01em; }
-.svc p { font-size: 7.4pt; line-height: 1.38; margin-top: .6mm; }
-.svc-foot { margin-top: auto; font-size: 7.4pt; }
+.svc { margin: 4mm 0 6mm; flex: 1; display: grid; align-content: space-evenly; }
+.svc li { list-style: none; display: grid; grid-template-columns: 14mm 1fr; gap: 3.5mm; align-items: center; padding: 4mm 0; border-bottom: .2mm solid var(--line); }
+.svc li:last-child { border-bottom: 0; }
+.svc .ico { width: 14mm; height: 14mm; }
+.svc .ico svg { width: 6mm; height: 6mm; stroke-width: 1.6; }
+.svc b { display: block; font-weight: 600; font-variation-settings: "wdth" 115; text-transform: uppercase; font-size: 9pt; letter-spacing: .02em; }
+.svc p { font-size: 7.9pt; line-height: 1.36; margin-top: .5mm; }
+.svc-foot { margin-top: auto; padding: 3.5mm 4mm; border-radius: 2.5mm; border: .3mm solid rgba(212,175,55,.55); background: rgba(212,175,55,.05); font-size: 7.4pt; }
 
-/* ===== P6 PROJETOS ===== */
+/* ===== P6 PROCESSO + PROJETOS ===== */
 .p6 { background: radial-gradient(80mm 70mm at 100% 100%, rgba(124, 58, 237, .28), transparent 70%), var(--ink); }
-.proj { margin-top: 4mm; display: grid; border-top: .2mm solid var(--line); }
-.proj li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; padding: 1.75mm 0; border-bottom: .2mm solid var(--line); }
-.proj b { font-size: 8pt; font-weight: 500; white-space: nowrap; }
-.proj span { font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); text-align: right; }
-.proj-cta { margin-top: auto; display: grid; grid-template-columns: 24mm 1fr; gap: 3.5mm; align-items: center; padding: 3.5mm; border-radius: 3mm; border: .3mm solid rgba(212, 175, 55, .55); background: rgba(212, 175, 55, .05); }
-.proj-cta .tile { width: 24mm; height: 24mm; padding: 1.4mm; border-radius: 2mm; background: #F4F1EA; }
-.proj-cta .tile img { width: 100%; height: 100%; display: block; }
-.proj-cta p { font-size: 7.4pt; line-height: 1.35; }
-.proj-cta p b { display: block; font-size: 9pt; margin-bottom: 1mm; }
+.steps { position: relative; margin-top: 5mm; display: grid; gap: 3.6mm; }
+.steps::before { content: ""; position: absolute; left: 3mm; top: 2.5mm; bottom: 2.5mm; width: .4mm; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--violet-2)); }
+.steps li { list-style: none; position: relative; display: grid; grid-template-columns: 6mm 1fr; gap: 3mm; align-items: center; }
+.steps .n { width: 6mm; height: 6mm; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-mono); font-size: 5.4pt; font-weight: 500; color: var(--ink); background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #9c7a1c); }
+.steps b { font-weight: 500; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 7.8pt; letter-spacing: .02em; }
+.steps p { font-size: 7.3pt; line-height: 1.3; }
+.proj-h { margin-top: 9mm; }
+.proj { margin-top: 3mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3mm; border-top: .2mm solid var(--line); }
+.proj li { list-style: none; padding: 2.6mm 0; border-bottom: .2mm solid var(--line); }
+.proj b { display: block; font-size: 8pt; font-weight: 500; white-space: nowrap; }
+.proj span { display: block; font-family: var(--f-mono); font-size: 5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: .3mm; }
+.proj-foot { position: relative; z-index: 2; margin-top: auto; font-size: 7.2pt; }
+.proj-foot b { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -147,40 +173,54 @@ b, strong { color: var(--fg); font-weight: 600; }
   <symbol id="i-pessoa" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></symbol>
   <symbol id="i-carrinho" viewBox="0 0 48 48"><path d="M5 7h6l5 24h22l4-16H13"/><circle cx="19" cy="39" r="3"/><circle cx="35" cy="39" r="3"/></symbol>
   <symbol id="i-ideia" viewBox="0 0 48 48"><path d="M17 34h14M19 40h10"/><path d="M24 6a12 12 0 0 0-7 21.8c1.3 1 2 2.4 2 4V34h10v-2.2c0-1.6.7-3 2-4A12 12 0 0 0 24 6z"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/><circle cx="24" cy="24" r="2"/></symbol>
+  <symbol id="i-olho" viewBox="0 0 48 48"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 10h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 8v-8H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M14 19h20M14 25h13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15.5 24.5l6 6 11-12"/></symbol>
+  <symbol id="i-maos" viewBox="0 0 48 48"><path d="M4 22l8-8 8 3 6-3 8 1 10 7"/><path d="M12 14l-8 12 14 13c1.5 1.4 3.7 1.3 5-.2l1-1.2"/><path d="M44 22l-9 11-6-5M20 17l-5 6c-1 1.2-.8 3 .5 3.8 1.2.8 2.8.6 3.8-.4L24 21l11 10"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 48 48"><path d="M14 5l7 9-4 5a26 26 0 0 0 12 12l5-4 9 7-4 7C21 41 7 27 7 9z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 12l18 14 18-14"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7.5 11 7.5 18S29 37 24 42c-5-5-7.5-11-7.5-18S19 11 24 6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s14-13 14-25a14 14 0 0 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
 </defs></svg>
 
 <!-- ================= LADO EXTERNO: aba | verso | capa ================= -->
 <section class="sheet out">
 
-  <!-- P1 · aba que dobra para dentro -->
-  <div class="panel p1"><div class="grid"></div><div class="safe">
-    <span class="eyebrow">Para quem é</span>
-    <h2 class="h2">Seu negócio <span class="serif">no digital</span></h2>
-    <ul class="who">
-      <li><i><svg><use href="#i-loja"/></svg></i><div><b>Negócios locais</b><p>Academias, cafés, estúdios e oficinas que querem ser encontrados.</p></div></li>
-      <li><i><svg><use href="#i-pessoa"/></svg></i><div><b>Profissionais autônomos</b><p>Uma página profissional com agenda e contato.</p></div></li>
-      <li><i><svg><use href="#i-carrinho"/></svg></i><div><b>Lojas e vendas online</b><p>Catálogo e pedido direto pelo WhatsApp.</p></div></li>
-      <li><i><svg><use href="#i-ideia"/></svg></i><div><b>Quem tem uma ideia</b><p>Do papel para um app ou sistema que funciona.</p></div></li>
-    </ul>
+  <!-- P1 · aba que dobra para dentro: quem sou, missão e visão -->
+  <div class="panel p1"><div class="grid"></div><div class="corner bl"></div><div class="safe">
+    <span class="eyebrow">Quem sou</span>
+    <h2 class="h2">Sobre a <span class="serif">VELIDI.AI</span></h2>
+    <div class="bio">
+      <p>Sou <b>Raul Victor</b>, desenvolvedor e web designer em Valinhos, SP. Uso ferramentas modernas e IA para transformar ideias em produtos <b>úteis, organizados e visualmente profissionais.</b></p>
+    </div>
+    <div class="mv">
+      <div><i class="ico"><svg><use href="#i-alvo"/></svg></i><div><h3>Missão</h3><p>Tirar ideias do papel e transformá-las em soluções digitais que funcionam de verdade, resolvendo problemas reais de quem empreende.</p></div></div>
+      <div><i class="ico"><svg><use href="#i-olho"/></svg></i><div><h3>Visão</h3><p>Ser a escolha de confiança de pequenos negócios e empreendedores que querem crescer no digital com tecnologia moderna e IA.</p></div></div>
+    </div>
     <div class="phones" id="phones"></div>
   </div></div>
 
-  <!-- P2 · verso (contato) -->
+  <!-- P2 · verso: marca + contato -->
   <div class="panel p2"><div class="safe">
-    <span class="eyebrow">Contato</span>
-    <p class="contact-q">Vamos tirar sua ideia do papel?</p>
-    <p class="direct">Conversa direta comigo, do primeiro contato à entrega, <b>sem intermediário e sem ruído.</b></p>
+    <div class="logo-big">
+      <img src="../../destaques/src/img/globo.jpg" alt="">
+      <div class="w"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
+      <p class="s">Ideias grandes, soluções que funcionam.</p>
+      <div class="rule"></div>
+    </div>
     <div class="chan">
-      <div><span>WhatsApp</span><b>(19) 98421-6068</b></div>
-      <div><span>E-mail</span><b>ai.velidi@gmail.com</b></div>
-      <div><span>Instagram</span><b>@rauul.vktor</b></div>
-      <div><span>Portfólio</span><b>velidi-portfolio.vercel.app</b></div>
+      <div><i class="ico"><svg><use href="#i-tel"/></svg></i><div><span>WhatsApp</span><b>(19) 98421-6068</b></div></div>
+      <div><i class="ico"><svg><use href="#i-mail"/></svg></i><div><span>E-mail</span><b>ai.velidi@gmail.com</b></div></div>
+      <div><i class="ico"><svg><use href="#i-insta"/></svg></i><div><span>Instagram</span><b>@rauul.vktor</b></div></div>
+      <div><i class="ico"><svg><use href="#i-globo"/></svg></i><div><span>Portfólio</span><b>velidi-portfolio.vercel.app</b></div></div>
+      <div><i class="ico"><svg><use href="#i-pin"/></svg></i><div><span>Local</span><b>Valinhos, SP · atendo em todo lugar</b></div></div>
     </div>
     <div class="qrs">
       <div class="qr"><div class="tile"><img src="qr-whats.svg" alt=""></div><p><b>WhatsApp</b>Aponte a câmera e fale comigo</p></div>
       <div class="qr"><div class="tile"><img src="qr-site.svg" alt=""></div><p><b>Portfólio</b>Veja os projetos no ar</p></div>
     </div>
-    <p class="where">Valinhos, SP · atendimento em todo lugar</p>
   </div></div>
 
   <!-- P3 · capa -->
@@ -198,46 +238,47 @@ b, strong { color: var(--fg); font-weight: 600; }
 <!-- ================= LADO INTERNO ================= -->
 <section class="sheet ins">
 
-  <!-- P4 · sobre + processo -->
+  <!-- P4 · valores + citação -->
   <div class="panel p4"><div class="grid"></div><div class="safe">
-    <span class="eyebrow">Sobre</span>
-    <h2 class="h2">Visão <span class="serif">&amp;</span> execução</h2>
-    <div class="about">
-      <p>Sou <b>Raul Victor</b>, desenvolvedor e web designer. Uso ferramentas modernas e IA para transformar ideias em produtos <b>úteis, organizados e visualmente profissionais.</b></p>
-      <p>Entendo o problema antes de pensar na tecnologia, e você fala direto comigo, do primeiro contato à entrega.</p>
-      <p class="quote">“Uma boa ideia não precisa ficar apenas no papel.”</p>
-    </div>
-    <p class="eyebrow steps-h">Como eu trabalho</p>
-    <ol class="steps">
-      <li><span class="n">01</span><div><b>Você me conta sua ideia</b><p>O que precisa e qual problema quer resolver.</p></div></li>
-      <li><span class="n">02</span><div><b>Planejamos a solução</b><p>Uma estrutura clara, viável e alinhada ao objetivo.</p></div></li>
-      <li><span class="n">03</span><div><b>Crio e desenvolvo</b><p>Interface e funcionalidades modernas, com IA quando faz sentido.</p></div></li>
-      <li><span class="n">04</span><div><b>Você testa</b><p>Ajustamos juntos cada detalhe.</p></div></li>
-      <li><span class="n">05</span><div><b>Entrega</b><p>Pronto para usar e evoluir.</p></div></li>
-    </ol>
+    <span class="eyebrow">Valores</span>
+    <h2 class="h2">No que eu <span class="serif">acredito</span></h2>
+    <ul class="pillars">
+      <li><i class="ico"><svg><use href="#i-chat"/></svg></i><div><b>Transparência</b><p>Conversa direta comigo, sem intermediário. Você sabe o que está sendo feito e por quê.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-check"/></svg></i><div><b>Soluções que funcionam</b><p>Entendo o problema antes da tecnologia. O foco é resultado prático, não enfeite.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-ia"/></svg></i><div><b>Inovação com propósito</b><p>Ferramentas modernas e IA quando fazem sentido para o seu negócio.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-maos"/></svg></i><div><b>Parceria</b><p>Acompanhamento do primeiro contato à entrega, ajustando juntos cada detalhe.</p></div></li>
+    </ul>
+    <div class="quote-box"><span class="qm">“</span><p>Uma boa ideia não precisa<br>ficar <span class="serif">apenas no papel.</span></p><small>Raul Victor · VELIDI.AI</small></div>
   </div></div>
 
   <!-- P5 · serviços -->
-  <div class="panel p5"><div class="safe">
+  <div class="panel p5"><div class="corner tr"></div><div class="safe">
     <span class="eyebrow">Serviços</span>
     <h2 class="h2">O que eu <span class="serif">construo</span></h2>
     <ul class="svc">
-      <li><i><svg><use href="#i-site"/></svg></i><div><b>Sites profissionais</b><p>Presença digital que gera confiança e conquista clientes.</p></div></li>
-      <li><i><svg><use href="#i-landing"/></svg></i><div><b>Landing pages</b><p>Páginas que transformam visitantes em contatos e clientes.</p></div></li>
-      <li><i><svg><use href="#i-app"/></svg></i><div><b>Aplicativos</b><p>Sua ideia em uma experiência digital útil e profissional.</p></div></li>
-      <li><i><svg><use href="#i-sistema"/></svg></i><div><b>Sistemas de gestão</b><p>Organize o negócio e reduza processos manuais.</p></div></li>
-      <li><i><svg><use href="#i-ia"/></svg></i><div><b>Inteligência artificial</b><p>Processos mais eficientes com IA no seu produto.</p></div></li>
-      <li><i><svg><use href="#i-bio"/></svg></i><div><b>Bio sites</b><p>Tudo o que você oferece em um único link.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-site"/></svg></i><div><b>Sites profissionais</b><p>Presença digital que gera confiança e conquista clientes.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-landing"/></svg></i><div><b>Landing pages</b><p>Páginas que transformam visitantes em contatos e clientes.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-app"/></svg></i><div><b>Aplicativos</b><p>Sua ideia em uma experiência digital útil e profissional.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-sistema"/></svg></i><div><b>Sistemas de gestão</b><p>Organize o negócio e reduza processos manuais.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-ia"/></svg></i><div><b>Inteligência artificial</b><p>Processos mais eficientes com IA no seu produto.</p></div></li>
+      <li><i class="ico"><svg><use href="#i-bio"/></svg></i><div><b>Bio sites</b><p>Tudo o que você oferece em um único link.</p></div></li>
     </ul>
-    <p class="svc-foot">Orçamento sem compromisso, a partir da sua ideia: <b>(19) 98421-6068</b></p>
+    <p class="svc-foot">Orçamento sem compromisso, a partir da sua ideia:<br><b style="white-space:nowrap">(19) 98421-6068</b></p>
   </div></div>
 
-  <!-- P6 · projetos -->
-  <div class="panel p6"><div class="grid"></div><div class="safe">
-    <span class="eyebrow">Projetos no ar</span>
-    <h2 class="h2">Na <span class="serif">prática</span></h2>
+  <!-- P6 · processo + projetos -->
+  <div class="panel p6"><div class="grid"></div><div class="corner br"></div><div class="safe">
+    <span class="eyebrow">Como eu trabalho</span>
+    <ol class="steps">
+      <li><span class="n">01</span><div><b>Você me conta sua ideia</b><p>O que precisa e qual problema quer resolver.</p></div></li>
+      <li><span class="n">02</span><div><b>Planejamos a solução</b><p>Estrutura clara, viável e alinhada ao objetivo.</p></div></li>
+      <li><span class="n">03</span><div><b>Crio e desenvolvo</b><p>Interface moderna, com IA quando faz sentido.</p></div></li>
+      <li><span class="n">04</span><div><b>Você testa</b><p>Ajustamos juntos cada detalhe.</p></div></li>
+      <li><span class="n">05</span><div><b>Entrega</b><p>Pronto para usar e evoluir.</p></div></li>
+    </ol>
+    <span class="eyebrow proj-h">Projetos no ar</span>
     <ul class="proj" id="projlist"></ul>
-    <div class="proj-cta"><div class="tile"><img src="qr-site.svg" alt=""></div><p><b>Veja todos funcionando</b>Aponte a câmera para abrir o portfólio com cada projeto.</p></div>
+    <p class="proj-foot">Veja todos funcionando em<br><b>velidi-portfolio.vercel.app</b></p>
   </div></div>
 </section>
 
@@ -257,7 +298,7 @@ pick.forEach((k, i) => {
   const d = document.createElement("div");
   const a = (i - 2) * 6.5;
   d.className = "ph" + (i === 2 ? " mid" : "");
-  d.style.left = `calc(50% - 11mm)`;
+  d.style.left = `calc(50% - 12mm)`;
   d.style.transform = `rotate(${a}deg)` + (i === 2 ? " translateY(-3mm)" : "");
   d.style.zIndex = i === 2 ? 9 : 5 - Math.abs(i - 2);
   d.innerHTML = `<img src="../../../assets/projects/${k}-m.webp" alt="">`;
