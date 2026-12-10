@@ -158,6 +158,15 @@ b, strong { color: var(--fg); font-weight: 600; }
 .proj span { display: block; font-family: var(--f-mono); font-size: 5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: .3mm; }
 .proj-foot { position: relative; z-index: 2; margin-top: auto; font-size: 7.2pt; }
 .proj-foot b { color: var(--gold); }
+
+/* capa limpa: só a marca e o slogan, centralizados */
+.center-mark { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.center-mark .cw { line-height: .8; font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: -.045em; display: flex; align-items: flex-start; }
+.center-mark .cw sup { font-size: .24em; color: var(--violet-2); letter-spacing: 0; margin: .3em 0 0 .1em; }
+.center-mark .cl { margin-top: 5mm; }
+.center-mark .cl .t { display: block; font-weight: 200; font-variation-settings: "wdth" 120; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; }
+.center-mark .cl .serif { display: block; line-height: 1.05; }
+.center-mark .rule { margin: 6mm auto 0; }
 </style>
 </head>
 <body>
@@ -223,14 +232,12 @@ b, strong { color: var(--fg); font-weight: 600; }
     </div>
   </div></div>
 
-  <!-- P3 · capa -->
+  <!-- P3 · capa: só a marca e o slogan, centralizados -->
   <div class="panel p3"><div class="grid"></div>
-    <div class="cover-photo"><img src="../../../assets/img/raul.webp" alt=""></div>
-    <div class="safe">
-      <div class="cover-top"><div class="brand"><img src="../../destaques/src/img/globo.jpg" alt=""><b>VELIDI<em>.AI</em></b></div><span class="eyebrow">Estúdio digital</span></div>
-      <div class="cover-word"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
-      <p class="cover-lead"><span class="t">Ideias grandes,</span><span class="serif">soluções que funcionam.</span></p>
-      <div class="cover-sub"><span>Raul Victor</span><span>Sites · Apps · Sistemas · IA</span></div>
+    <div class="center-mark" style="padding-right:var(--bleed)">
+      <div class="cw" style="font-size:44pt"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
+      <p class="cl"><span class="t" style="font-size:15pt">Ideias grandes,</span><span class="serif" style="font-size:19pt">soluções que funcionam.</span></p>
+      <div class="rule"></div>
     </div>
   </div>
 </section>

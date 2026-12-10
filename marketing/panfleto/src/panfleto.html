@@ -89,6 +89,15 @@ b, strong { color: var(--fg); font-weight: 600; }
 .contact .lines p { font-size: 7.6pt; }
 .qr { display: grid; justify-items: center; gap: 1.2mm; }
 .qr span { font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+/* capa limpa: só a marca e o slogan, centralizados */
+.center-mark { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.center-mark .cw { line-height: .8; font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: -.045em; display: flex; align-items: flex-start; }
+.center-mark .cw sup { font-size: .24em; color: var(--violet-2); letter-spacing: 0; margin: .3em 0 0 .1em; }
+.center-mark .cl { margin-top: 5mm; }
+.center-mark .cl .t { display: block; font-weight: 200; font-variation-settings: "wdth" 120; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; }
+.center-mark .cl .serif { display: block; line-height: 1.05; }
+.center-mark .rule { height: .3mm; background: linear-gradient(90deg, var(--violet-2), var(--gold)); width: 14mm; border-radius: 1mm; margin: 6mm auto 0; }
 </style>
 </head>
 <body>
@@ -105,21 +114,11 @@ b, strong { color: var(--fg); font-weight: 600; }
 <!-- ================= FRENTE ================= -->
 <section class="sheet front">
   <div class="grid"></div>
-  <div class="photo"><img src="../../../assets/img/raul.webp" alt=""></div>
-  <div class="tags">
-    <span class="tag" style="left:9mm;top:52mm"><i></i>Sites profissionais</span>
-    <span class="tag v" style="right:9mm;top:44mm"><i></i>Inteligência artificial</span>
-    <span class="tag v" style="left:7mm;top:84mm"><i></i>Aplicativos</span>
-    <span class="tag" style="right:8mm;top:78mm"><i></i>Sistemas de gestão</span>
-  </div>
-  <div class="safe">
-    <div class="top"><div class="brand"><img src="../../destaques/src/img/globo.jpg" alt=""><b>VELIDI<em>.AI</em></b></div><span class="eyebrow">Estúdio digital</span></div>
-    <div class="word"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
-    <p class="lead"><span class="t">Ideias grandes,</span><span class="serif">soluções que funcionam.</span></p>
-    <div class="cta">
-      <div><b>Tire sua ideia do papel</b><p>Sites, aplicativos, sistemas e IA para o seu negócio. Aponte a câmera e fale comigo no WhatsApp.</p><p class="num">(19) 98421-6068</p></div>
-      <div class="tile"><img src="qr-whats.svg" alt=""></div>
-    </div>
+  <!-- frente limpa: só a marca e o slogan, centralizados -->
+  <div class="center-mark">
+    <div class="cw" style="font-size:58pt"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
+    <p class="cl"><span class="t" style="font-size:18pt">Ideias grandes,</span><span class="serif" style="font-size:23pt">soluções que funcionam.</span></p>
+    <div class="rule"></div>
   </div>
 </section>
 
