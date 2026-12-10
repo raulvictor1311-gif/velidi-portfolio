@@ -121,10 +121,10 @@ b, strong { color: var(--fg); font-weight: 600; }
     <div class="rule"></div>
   </div>
   <div class="tags">
-    <span class="tag" style="left:12mm;top:44mm"><i></i>Sites profissionais</span>
-    <span class="tag v" style="right:12mm;top:36mm"><i></i>Inteligência artificial</span>
-    <span class="tag v" style="left:16mm;top:66mm"><i></i>Aplicativos</span>
-    <span class="tag" style="right:14mm;top:60mm"><i></i>Sistemas de gestão</span>
+    <span class="tag" style="left:12mm;top:34mm"><i></i>Sites profissionais</span>
+    <span class="tag v" style="right:12mm;top:26mm"><i></i>Inteligência artificial</span>
+    <span class="tag v" style="left:16mm;top:52mm"><i></i>Aplicativos</span>
+    <span class="tag" style="right:14mm;top:46mm"><i></i>Sistemas de gestão</span>
   </div>
   <div class="safe">
     <div class="cta" style="margin-top:auto">
@@ -188,6 +188,31 @@ pick.forEach((k, i) => {
   d.style.zIndex = i === 2 ? 9 : 5 - Math.abs(i - 2);
   d.innerHTML = `<img src="../../../assets/projects/${k}-m.webp" alt="">`;
   fan.appendChild(d);
+});
+</script>
+<script>
+/* Texto dourado em degradê desenhado em imagem de alta resolução: no PDF, o degradê recortado no texto
+ * (background-clip:text ou SVG) deixa riscos/retângulos. A imagem sai idêntica e limpa. */
+document.fonts.ready.then(() => {
+  document.querySelectorAll(".gold-text").forEach((el) => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    el.appendChild(probe);
+    const r = el.getBoundingClientRect(), base = probe.getBoundingClientRect().top - r.top;
+    probe.remove();
+    const cs = getComputedStyle(el), S = 8, pad = Math.ceil(r.height * .15);
+    const w = Math.ceil(r.width) + pad * 2, h = Math.ceil(r.height) + pad * 2;
+    const c = document.createElement("canvas"); c.width = w * S; c.height = h * S;
+    const x = c.getContext("2d"); x.scale(S, S);
+    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    x.fontStretch = "extra-expanded"; x.letterSpacing = cs.letterSpacing;
+    const g = x.createLinearGradient(0, pad, 0, pad + r.height);
+    g.addColorStop(0, "#FFF3C9"); g.addColorStop(.2, "#F3DC8B"); g.addColorStop(.55, "#D4AF37"); g.addColorStop(1, "#8C6C16");
+    x.fillStyle = g; x.textBaseline = "alphabetic"; x.fillText(el.textContent, pad, pad + base);
+    const img = new Image(); img.src = c.toDataURL("image/png"); img.alt = el.textContent;
+    img.style.cssText = `width:${w}px;height:${h}px;margin:${-pad}px;display:inline-block;vertical-align:top`;
+    el.replaceWith(img);
+  });
 });
 </script>
 </body>

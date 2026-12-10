@@ -84,7 +84,7 @@ b, strong { color: var(--fg); font-weight: 600; }
 .p2 { background: radial-gradient(80mm 70mm at 50% 22%, rgba(124, 58, 237, .32), transparent 70%), var(--coal); }
 .p2 .safe { align-items: stretch; }
 .logo-big { display: grid; justify-items: center; text-align: center; margin-top: 2mm; }
-.logo-big img { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .45mm var(--gold), 0 0 10mm rgba(212,175,55,.35); }
+.logo-big > img { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .45mm var(--gold), 0 0 10mm rgba(212,175,55,.35); }
 .logo-big .w { margin-top: 4mm; font-weight: 800; font-variation-settings: "wdth" 125; font-size: 25pt; letter-spacing: -.04em; line-height: .85; display: flex; align-items: flex-start; }
 .logo-big .w sup { font-size: .32em; color: var(--violet-2); letter-spacing: 0; margin: .25em 0 0 .08em; }
 .logo-big .s { margin-top: 2.5mm; font-family: var(--f-serif); font-style: italic; color: var(--gold); font-size: 12pt; line-height: 1.05; }
@@ -314,6 +314,31 @@ pick.forEach((k, i) => {
   d.style.zIndex = i === 2 ? 9 : 5 - Math.abs(i - 2);
   d.innerHTML = `<img src="../../../assets/projects/${k}-m.webp" alt="">`;
   wrap.appendChild(d);
+});
+</script>
+<script>
+/* Texto dourado em degradê desenhado em imagem de alta resolução: no PDF, o degradê recortado no texto
+ * (background-clip:text ou SVG) deixa riscos/retângulos. A imagem sai idêntica e limpa. */
+document.fonts.ready.then(() => {
+  document.querySelectorAll(".gold-text").forEach((el) => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    el.appendChild(probe);
+    const r = el.getBoundingClientRect(), base = probe.getBoundingClientRect().top - r.top;
+    probe.remove();
+    const cs = getComputedStyle(el), S = 8, pad = Math.ceil(r.height * .15);
+    const w = Math.ceil(r.width) + pad * 2, h = Math.ceil(r.height) + pad * 2;
+    const c = document.createElement("canvas"); c.width = w * S; c.height = h * S;
+    const x = c.getContext("2d"); x.scale(S, S);
+    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    x.fontStretch = "extra-expanded"; x.letterSpacing = cs.letterSpacing;
+    const g = x.createLinearGradient(0, pad, 0, pad + r.height);
+    g.addColorStop(0, "#FFF3C9"); g.addColorStop(.2, "#F3DC8B"); g.addColorStop(.55, "#D4AF37"); g.addColorStop(1, "#8C6C16");
+    x.fillStyle = g; x.textBaseline = "alphabetic"; x.fillText(el.textContent, pad, pad + base);
+    const img = new Image(); img.src = c.toDataURL("image/png"); img.alt = el.textContent;
+    img.style.cssText = `width:${w}px;height:${h}px;margin:${-pad}px;display:inline-block;vertical-align:top`;
+    el.replaceWith(img);
+  });
 });
 </script>
 </body>
