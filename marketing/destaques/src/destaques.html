@@ -242,7 +242,7 @@ body { font-family: var(--f-display); color: var(--fg); -webkit-font-smoothing: 
   <div class="rule"></div>
   <div class="fan" id="fan"></div>
   <div class="count">
-    <b><span class="gold-text">11</span> projetos no ar</b>
+    <b><span class="gold-text">13</span> projetos no ar</b>
     <div class="chips"><span>Sites</span><span>Apps</span><span>Sistemas</span><span>IA</span><span>Landing pages</span><span>Bio sites</span><span>Lojas</span></div>
   </div>
   <p class="url">Veja todos em <b>velidi-portfolio.vercel.app</b></p>
@@ -284,14 +284,15 @@ document.querySelectorAll(".spinner").forEach((s) => {
   }
 });
 /* leque de projetos */
-const shots = ["finlux", "mana", "rotina", "rosedoces", "torven", "devcity", "lumiere", "lacruz", "jesuslives"];
+const shots = ["finlux", "mana", "rotina", "rosedoces", "torven", "veleads", "devcity", "lumiere", "lacruz", "jesuslives", "velidihub"];
+const MID = Math.floor(shots.length / 2);
 const fan = document.getElementById("fan");
 shots.forEach((n, i) => {
   const d = document.createElement("div");
-  const a = (i - (shots.length - 1) / 2) * 7.5;
-  d.className = "phone" + (i === 4 ? " mid" : "");
-  d.style.transform = `rotate(${a}deg)` + (i === 4 ? " translateY(-40px)" : "");
-  d.style.zIndex = i === 4 ? 50 : 10 + i;
+  const a = (i - (shots.length - 1) / 2) * 6.5;
+  d.className = "phone" + (i === MID ? " mid" : "");
+  d.style.transform = `rotate(${a}deg)` + (i === MID ? " translateY(-40px)" : "");
+  d.style.zIndex = i === MID ? 50 : 10 + i;
   d.innerHTML = `<img src="../../../assets/projects/${n}-m.webp" alt="">`;
   fan.appendChild(d);
 });
