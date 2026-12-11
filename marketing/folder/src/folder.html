@@ -187,6 +187,68 @@ b, strong { color: var(--fg); font-weight: 600; }
 .quote-box small { color: var(--dim); }
 .phones .ph { box-shadow: 0 0 0 .2mm rgba(0,0,0,.15), 0 3mm 6mm rgba(20,10,40,.25); }
 .svc-foot { background: rgba(212,175,55,.08); }
+
+/* ===== MAIS VIDA: brilhos fortes, cartões, ícones dourados, órbitas na capa ===== */
+.p1 { background: radial-gradient(70mm 60mm at 50% 92%, rgba(124,58,237,.30), transparent 70%), radial-gradient(90mm 70mm at 10% 100%, rgba(245,158,11,.30), transparent 70%), radial-gradient(70mm 60mm at 100% 0%, rgba(56,150,255,.20), transparent 70%), #FFFFFF; }
+.p2 { background: radial-gradient(70mm 60mm at 50% 18%, rgba(124,58,237,.38), transparent 70%), radial-gradient(55mm 45mm at 15% 30%, rgba(56,150,255,.22), transparent 70%), radial-gradient(70mm 50mm at 90% 100%, rgba(245,158,11,.26), transparent 70%), #FFFFFF; }
+.p3 { background: radial-gradient(70mm 60mm at 75% 38%, rgba(124,58,237,.42), transparent 70%), radial-gradient(60mm 55mm at 20% 55%, rgba(56,150,255,.26), transparent 70%), radial-gradient(90mm 60mm at 50% 105%, rgba(245,158,11,.38), transparent 70%), radial-gradient(50mm 40mm at 85% 5%, rgba(212,175,55,.22), transparent 70%), #FFFFFF; }
+.p4 { background: radial-gradient(70mm 60mm at 0% 0%, rgba(124,58,237,.32), transparent 70%), radial-gradient(60mm 60mm at 100% 45%, rgba(56,150,255,.16), transparent 70%), radial-gradient(80mm 60mm at 50% 100%, rgba(245,158,11,.26), transparent 70%), #FFFFFF; }
+.p5 { background: radial-gradient(70mm 60mm at 100% 0%, rgba(124,58,237,.30), transparent 70%), radial-gradient(70mm 60mm at 0% 55%, rgba(56,150,255,.20), transparent 70%), radial-gradient(70mm 50mm at 60% 100%, rgba(245,158,11,.24), transparent 70%), #FFFFFF; }
+.p6 { background: radial-gradient(60mm 50mm at 0% 10%, rgba(245,158,11,.22), transparent 70%), radial-gradient(60mm 60mm at 100% 45%, rgba(56,150,255,.16), transparent 70%), radial-gradient(80mm 70mm at 100% 100%, rgba(124,58,237,.36), transparent 70%), #FFFFFF; }
+
+/* ícones: discos dourados com traço branco */
+.ico { background: radial-gradient(circle at 32% 28%, #F6DE8E, #D4AF37 55%, #A8841F); box-shadow: 0 0 0 .5mm #FFFFFF, 0 0 0 .8mm rgba(212,175,55,.55), 0 1.5mm 4mm rgba(212,175,55,.45); }
+.ico svg { stroke: #FFFFFF; }
+
+/* cartões claros */
+.card-l { background: rgba(255,255,255,.78); border: .25mm solid rgba(212,175,55,.38); border-radius: 3.2mm; box-shadow: 0 2mm 6mm rgba(124,58,237,.10), 0 .4mm 1.2mm rgba(20,20,22,.05); }
+.mv > div, .pillars li, .svc li { background: rgba(255,255,255,.78); border: .25mm solid rgba(212,175,55,.38); border-radius: 3.2mm; box-shadow: 0 2mm 6mm rgba(124,58,237,.10), 0 .4mm 1.2mm rgba(20,20,22,.05); }
+.mv { gap: 4mm; margin-top: 6mm; }
+.mv > div { padding: 3.5mm 4mm; align-items: center; }
+.pillars { gap: 4mm; align-content: center; }
+.pillars li { padding: 4mm; border-bottom: 0; position: relative; overflow: hidden; }
+.svc { gap: 3mm; align-content: center; }
+.svc li { padding: 2.8mm 3.5mm; border-bottom: 0; grid-template-columns: 12mm 1fr; position: relative; overflow: hidden; }
+.svc .ico { width: 12mm; height: 12mm; } .svc .ico svg { width: 5.4mm; height: 5.4mm; }
+.pillars li::after, .svc li::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 1.2mm; background: linear-gradient(180deg, var(--gold), var(--violet-2)); }
+.chan { padding: 5mm; background: rgba(255,255,255,.72); border: .25mm solid rgba(212,175,55,.38); border-radius: 3.5mm; box-shadow: 0 2mm 6mm rgba(124,58,237,.12); margin-top: 6mm; gap: 3.6mm; }
+.qr .tile { background: #FFFFFF; box-shadow: 0 0 0 .4mm var(--gold), 0 2mm 6mm rgba(124,58,237,.18); }
+
+/* número grande vazado no topo de cada painel interno */
+.wm { position: absolute; top: calc(var(--bleed) + 3mm); right: 7mm; z-index: 1; font-weight: 800; font-variation-settings: "wdth" 125; font-size: 54pt; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: .35mm rgba(212,175,55,.45); }
+.p6 .wm { right: calc(var(--bleed) + 7mm); }
+
+/* citação em bloco colorido */
+.quote-box { background: linear-gradient(135deg, #8B5CF6, #7C3AED 55%, #6D28D9); box-shadow: 0 3mm 8mm rgba(124,58,237,.35), inset 0 0 0 .3mm rgba(243,220,139,.6); }
+.quote-box p { color: #FFFFFF; } .quote-box p .serif, .quote-box .qm { color: #F3DC8B; } .quote-box small { color: rgba(255,255,255,.75); }
+.quote-box::after { content: ""; position: absolute; right: -14mm; bottom: -18mm; width: 44mm; height: 44mm; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.55), transparent 70%); }
+
+/* chamada de orçamento em dourado */
+.svc-foot { border: 0; background: linear-gradient(135deg, #F3DC8B, #D4AF37 60%, #C9971E); color: #141416; box-shadow: 0 2.5mm 7mm rgba(212,175,55,.45); font-size: 7.8pt; }
+.svc-foot b { font-size: 11pt; }
+
+/* processo e projetos em cartões */
+.steps { padding: 4.5mm 4mm; background: rgba(255,255,255,.72); border: .25mm solid rgba(212,175,55,.38); border-radius: 3.5mm; box-shadow: 0 2mm 6mm rgba(124,58,237,.10); }
+.steps::before { left: 7mm; top: 7mm; bottom: 7mm; }
+.steps .n { box-shadow: 0 0 0 .5mm #FFFFFF, 0 1mm 2.5mm rgba(212,175,55,.5); }
+.proj-h { margin-top: 7mm; }
+.proj { border-top: 0; gap: 1.6mm; }
+.proj li { padding: 1.8mm 2.6mm; border: .25mm solid rgba(212,175,55,.32); border-radius: 2mm; background: rgba(255,255,255,.72); border-left: .9mm solid var(--gold); }
+.proj li:nth-child(even) { border-left-color: var(--violet-2); }
+.proj-foot b { font-size: 8.4pt; }
+
+/* aba: palco com brilho sob os celulares */
+.phones::before { content: ""; position: absolute; left: 50%; bottom: -6mm; width: 90mm; height: 40mm; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,58,237,.35), rgba(245,158,11,.18) 60%, transparent); }
+
+/* capa: órbitas, brilhos e etiquetas */
+.orbits { position: absolute; z-index: 2; left: calc(50% - var(--bleed) / 2); top: 50%; width: 150mm; height: 150mm; translate: -50% -50%; overflow: visible; }
+.orbits * { fill: none; }
+.tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 1.8mm; padding: 1.8mm 3.4mm 1.8mm 2mm; border-radius: 10mm; background: rgba(255,255,255,.86); border: .3mm solid rgba(212,175,55,.6); box-shadow: 0 2mm 6mm rgba(124,58,237,.18); font-family: var(--f-mono); font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: #141416; }
+.tag i { width: 5mm; height: 5mm; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, #F6DE8E, #D4AF37 55%, #A8841F); }
+.tag i.v { background: radial-gradient(circle at 32% 28%, #C4B5FD, #8B5CF6 55%, #6D28D9); }
+.tag svg { width: 3mm; height: 3mm; fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.spark { position: absolute; z-index: 2; fill: var(--gold); stroke: none; }
+.p3 .brand img { width: 11mm; height: 11mm; box-shadow: 0 0 0 .4mm var(--gold), 0 0 6mm rgba(124,58,237,.45); }
 </style>
 </head>
 <body>
@@ -254,6 +316,23 @@ b, strong { color: var(--fg); font-weight: 600; }
 
   <!-- P3 · capa: só a marca e o slogan, centralizados -->
   <div class="panel p3"><div class="grid"></div>
+    <svg class="orbits" viewBox="-75 -75 150 150" aria-hidden="true">
+      <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#D4AF37"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+      <circle r="46" stroke="url(#og)" stroke-width=".3" stroke-dasharray="1 1.6" opacity=".8"/>
+      <ellipse rx="66" ry="24" transform="rotate(-20)" stroke="#8B5CF6" stroke-width=".35" opacity=".55"/>
+      <ellipse rx="60" ry="30" transform="rotate(28)" stroke="#D4AF37" stroke-width=".35" opacity=".6"/>
+      <circle r="70" stroke="#3896FF" stroke-width=".2" opacity=".25"/>
+      <circle cx="58.6" cy="-30.5" r="1.6" fill="#D4AF37" style="fill:#D4AF37"/>
+      <circle cx="-57" cy="23" r="1.3" fill="#8B5CF6" style="fill:#8B5CF6"/>
+      <circle cx="-32" cy="-33" r="1" fill="#3896FF" style="fill:#3896FF"/>
+      <circle cx="40" cy="38" r="1.1" fill="#F59E0B" style="fill:#F59E0B"/>
+    </svg>
+    <svg class="spark" style="left:16mm;top:70mm;width:5mm;height:5mm"><use href="#i-ia"/></svg>
+    <svg class="spark" style="right:calc(var(--bleed) + 14mm);top:140mm;width:4mm;height:4mm;fill:#8B5CF6"><use href="#i-ia"/></svg>
+    <span class="tag" style="left:9mm;top:52mm"><i><svg><use href="#i-site"/></svg></i>Sites</span>
+    <span class="tag" style="right:calc(var(--bleed) + 8mm);top:64mm"><i class="v"><svg><use href="#i-app"/></svg></i>Apps</span>
+    <span class="tag" style="left:12mm;top:150mm"><i class="v"><svg><use href="#i-sistema"/></svg></i>Sistemas</span>
+    <span class="tag" style="right:calc(var(--bleed) + 11mm);top:162mm"><i><svg><use href="#i-ia"/></svg></i>IA</span>
     <div class="center-mark" style="padding-right:var(--bleed)">
       <div class="cw" style="font-size:44pt"><span class="gold-text">VELIDI</span><sup>.AI</sup></div>
       <p class="cl"><span class="t" style="font-size:15pt">Ideias grandes,</span><span class="serif" style="font-size:19pt">soluções que funcionam.</span></p>
@@ -283,7 +362,7 @@ b, strong { color: var(--fg); font-weight: 600; }
   </div></div>
 
   <!-- P5 · serviços -->
-  <div class="panel p5"><div class="corner tr"></div><div class="safe">
+  <div class="panel p5"><div class="grid"></div><div class="safe">
     <span class="eyebrow">Serviços</span>
     <h2 class="h2">O que eu <span class="serif">construo</span></h2>
     <ul class="svc">
