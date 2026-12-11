@@ -154,6 +154,35 @@ svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin
 .p6 .web small { display: block; font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .p6 .web b { display: block; margin-top: 1.2mm; font-size: 8.2pt; font-weight: 600; }
 </style>
+<script>if (/casa/.test(location.search)) { document.documentElement.classList.add("casa"); document.write("<style>@page { size: 297mm 210mm; margin: 0; } html, body { background: #fff; }</style>"); }</script>
+<style>
+/* ===== VERSÃO PARA IMPRESSORA DE CASA (?casa): sem fundos pretos, A4 sem sangria ===== */
+html.casa .sheet { width: 297mm; height: 210mm; }
+html.casa .sheet > * { translate: -3mm -3mm; }
+html.casa .p2 { background: radial-gradient(60mm 50mm at 50% 30%, rgba(124,58,237,.16), transparent 70%), radial-gradient(50mm 40mm at 50% 100%, rgba(212,175,55,.14), transparent 70%), var(--paper); color: var(--txt); }
+html.casa .p2 .ghost { opacity: .07; }
+html.casa .p2 .word { color: var(--txt) !important; }
+html.casa .sub { color: var(--gold-d); }
+html.casa .cont b { color: var(--txt); }
+html.casa .cont i { color: var(--gold-d); }
+html.casa .follow { border-top-color: var(--line); }
+html.casa .follow h4, html.casa .qr small { color: var(--gold-d); }
+html.casa .follow .soc i { background: #fff; color: var(--gold-d); box-shadow: inset 0 0 0 .35mm var(--gold); }
+html.casa .follow .handle { color: var(--muted); }
+html.casa .scene { background: radial-gradient(70mm 50mm at 30% 35%, rgba(124,58,237,.18), transparent 70%), radial-gradient(60mm 45mm at 80% 60%, rgba(56,150,255,.14), transparent 70%), radial-gradient(70mm 40mm at 50% 100%, rgba(245,158,11,.16), transparent 70%), linear-gradient(180deg, #ECE8F7, #F4F0E6); }
+html.casa .dots i { background: var(--gold); }
+html.casa .disc { background: #FFFFFF; color: var(--gold-d); box-shadow: inset 0 0 0 .45mm var(--gold), 0 1mm 2.5mm rgba(124,58,237,.14); }
+html.casa .laptop .scr { background: linear-gradient(160deg, #E2E2E6, #ABABB2); box-shadow: 0 0 0 .2mm rgba(0,0,0,.15), 0 3mm 7mm rgba(40,20,80,.22); }
+html.casa .phone { background: linear-gradient(160deg, #E2E2E6, #A9A9B0); box-shadow: 0 0 0 .2mm rgba(0,0,0,.15), 0 3mm 7mm rgba(40,20,80,.25); }
+html.casa .phone.gold { box-shadow: 0 0 0 .35mm var(--gold), 0 0 6mm rgba(212,175,55,.35), 0 3mm 7mm rgba(40,20,80,.25); }
+html.casa .p5 .quote { color: var(--txt); border-top: .8mm solid var(--gold); background: radial-gradient(50mm 40mm at 85% 70%, rgba(124,58,237,.18), transparent 70%), radial-gradient(40mm 30mm at 10% 100%, rgba(212,175,55,.18), transparent 70%), #F0ECF8; }
+html.casa .p5 .quote p, html.casa .p5 .quote p b { color: var(--txt); }
+html.casa .p5 .quote p .serif, html.casa .p5 .quote .sig { color: var(--gold-d); }
+html.casa .p5 .quote .ghost { opacity: .08; }
+html.casa .p6 .dark { background: linear-gradient(160deg, rgba(139,92,246,.18), rgba(124,58,237,.30)); }
+html.casa .p6 .web { color: var(--txt); }
+html.casa .p6 .web small { color: var(--gold-d); }
+</style>
 </head>
 <body>
 
@@ -209,7 +238,7 @@ svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin
     </div>
     <div class="scene" data-seed="3">
       <svg class="net"></svg>
-      <div class="laptop" style="left:8mm;bottom:20mm;width:58mm"><div class="scr"><img src="../../../assets/projects/finlux.webp" alt=""></div><div class="base"></div></div>
+      <div class="laptop" style="left:8mm;bottom:20mm;width:58mm"><div class="scr"><img src="../../../assets/projects/finlux.webp" data-casa="../../../assets/projects/mapas.webp" alt=""></div><div class="base"></div></div>
       <div class="phone gold" style="left:60mm;bottom:12mm;width:20mm"><img src="../../../assets/projects/torven-m.webp" alt=""></div>
     </div>
     <div class="dots" style="left:calc(var(--bleed) + 7mm);bottom:calc(var(--bleed) + 6mm)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -255,8 +284,8 @@ svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin
     </div>
     <div class="scene" data-seed="11">
       <svg class="net"></svg>
-      <div class="laptop" style="right:calc(var(--bleed) + 14mm);bottom:30mm;width:56mm"><div class="scr"><img src="../../../assets/projects/dnact.webp" alt=""></div><div class="base"></div></div>
-      <div class="phone gold" style="left:14mm;bottom:16mm;width:21mm;transform:rotate(-6deg)"><img src="../../../assets/projects/veleads-m.webp" alt=""></div>
+      <div class="laptop" style="right:calc(var(--bleed) + 14mm);bottom:30mm;width:56mm"><div class="scr"><img src="../../../assets/projects/dnact.webp" data-casa="../../../assets/projects/rotina.webp" alt=""></div><div class="base"></div></div>
+      <div class="phone gold" style="left:14mm;bottom:16mm;width:21mm;transform:rotate(-6deg)"><img src="../../../assets/projects/veleads-m.webp" data-casa="../../../assets/projects/lumiere-m.webp" alt=""></div>
       <div class="phone" style="left:36mm;bottom:10mm;width:19mm;transform:rotate(4deg)"><img src="../../../assets/projects/mana-m.webp" alt=""></div>
     </div>
     <div class="head">
@@ -284,9 +313,9 @@ svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin
     </div>
     <div class="scene" data-seed="7">
       <svg class="net"></svg>
-      <div class="phone" style="left:12mm;bottom:12mm;width:19mm;transform:rotate(-8deg)"><img src="../../../assets/projects/rosedoces-m.webp" alt=""></div>
-      <div class="phone gold" style="left:33mm;bottom:17mm;width:21mm"><img src="../../../assets/projects/lacruz-m.webp" alt=""></div>
-      <div class="phone" style="left:56mm;bottom:12mm;width:19mm;transform:rotate(8deg)"><img src="../../../assets/projects/jesuslives-m.webp" alt=""></div>
+      <div class="phone" style="left:12mm;bottom:12mm;width:19mm;transform:rotate(-8deg)"><img src="../../../assets/projects/rosedoces-m.webp" data-casa="../../../assets/projects/mapas-m.webp" alt=""></div>
+      <div class="phone gold" style="left:33mm;bottom:17mm;width:21mm"><img src="../../../assets/projects/lacruz-m.webp" data-casa="../../../assets/projects/jesuslives-m.webp" alt=""></div>
+      <div class="phone" style="left:56mm;bottom:12mm;width:19mm;transform:rotate(8deg)"><img src="../../../assets/projects/jesuslives-m.webp" data-casa="../../../assets/projects/torven-m.webp" alt=""></div>
     </div>
     <div class="tri" style="width:40mm;height:30mm"></div>
   </div>
@@ -332,6 +361,8 @@ svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin
 </section>
 
 <script>
+const CASA = document.documentElement.classList.contains("casa");
+if (CASA) document.querySelectorAll("img[data-casa]").forEach((im) => (im.src = im.dataset.casa));
 /* rede de pontos e linhas (efeito "tecnologia") em cada cena; semente fixa para sair sempre igual */
 document.querySelectorAll(".scene").forEach((sc) => {
   let s = +sc.dataset.seed || 1;
@@ -344,9 +375,9 @@ document.querySelectorAll(".scene").forEach((sc) => {
   let out = "";
   pts.forEach((a, i) => pts.slice(i + 1).forEach((b) => {
     const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-    if (d < max) out += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(140,170,255,${(.38 * (1 - d / max)).toFixed(3)})" stroke-width=".6"/>`;
+    if (d < max) out += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${CASA ? "rgba(124,58,237," : "rgba(140,170,255,"}${(.38 * (1 - d / max)).toFixed(3)})" stroke-width=".6"/>`;
   }));
-  const cols = ["#FFFFFF", "#9CC4FF", "#D4AF37", "#B9A2FF"];
+  const cols = CASA ? ["#7C3AED", "#3896FF", "#D4AF37", "#B08A1E"] : ["#FFFFFF", "#9CC4FF", "#D4AF37", "#B9A2FF"];
   pts.forEach(([x, y]) => {
     const c = cols[Math.floor(rnd() * cols.length)], big = rnd() > .82;
     if (big) out += `<circle cx="${x}" cy="${y}" r="5" fill="${c}" opacity=".18"/>`;
