@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folder VELIDI.AI — modelo 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Folder A4 deitado, três dobras, frente e verso, com 3 mm de sangria (303 × 216 mm).
+ * Layout inspirado na referência enviada (painéis claros + painel escuro, cortes diagonais, cenas de tecnologia),
+ * com a identidade da VELIDI.AI: preto, dourado, âmbar e violeta; Archivo, Instrument Serif e JetBrains Mono. */
+@page { size: 303mm 216mm; margin: 0; }
+:root {
+  --ink: #0A0A0A; --coal: #141416; --card: #1C1C1E; --paper: #F6F5F2; --txt: #141416; --muted: #4A4741; --line: rgba(20,20,22,.12);
+  --gold: #D4AF37; --gold-d: #B08A1E; --gold-hi: #F3DC8B; --amber: #F59E0B; --violet: #7C3AED; --violet-2: #8B5CF6; --blue: #3896FF;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif; --f-serif: "Instrument Serif", Georgia, serif; --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bleed: 3mm;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #555; }
+body { font-family: var(--f-display); color: var(--txt); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 303mm; height: 216mm; overflow: hidden; break-after: page; background: var(--paper); }
+.sheet:last-child { break-after: auto; }
+.panel { position: absolute; top: 0; height: 216mm; overflow: hidden; background: var(--paper); }
+.out .p1 { left: 0; width: calc(97mm + var(--bleed)); }
+.out .p2 { left: calc(97mm + var(--bleed)); width: 100mm; }
+.out .p3 { left: calc(197mm + var(--bleed)); width: calc(100mm + var(--bleed)); }
+.ins .p4 { left: 0; width: calc(100mm + var(--bleed)); }
+.ins .p5 { left: calc(100mm + var(--bleed)); width: 100mm; }
+.ins .p6 { left: calc(200mm + var(--bleed)); width: calc(97mm + var(--bleed)); }
+.panel + .panel { box-shadow: inset .25mm 0 0 rgba(20,20,22,.10); }
+.safe { position: absolute; z-index: 5; top: calc(var(--bleed) + 11mm); left: 8mm; right: 8mm; }
+.p1 .safe, .p4 .safe { left: calc(var(--bleed) + 9mm); }
+.p3 .safe, .p6 .safe { right: calc(var(--bleed) + 9mm); }
+
+/* tipografia */
+.h { font-weight: 800; font-variation-settings: "wdth" 112; text-transform: uppercase; letter-spacing: -.005em; line-height: .98; }
+.h1a { font-size: 15pt; } .h1b { font-size: 30pt; color: var(--gold); letter-spacing: -.02em; }
+.h2 { font-size: 14.5pt; }
+.bar { width: 9mm; height: .9mm; border-radius: .5mm; background: linear-gradient(90deg, var(--gold), var(--amber)); margin-top: 3.2mm; }
+p { font-size: 7.7pt; line-height: 1.48; color: var(--muted); }
+p b { color: var(--txt); font-weight: 650; }
+.mono { font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .2em; }
+svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+/* discos de ícone (preto com traço dourado, como os discos da referência) */
+.disc { border-radius: 50%; display: grid; place-items: center; color: var(--gold); background: radial-gradient(circle at 35% 30%, #2a2a2e, var(--ink) 70%); box-shadow: 0 1.2mm 3mm rgba(20,10,40,.22); flex: none; }
+.disc svg { width: 46%; height: 46%; stroke-width: 2.3; }
+
+/* ===== cena de tecnologia (no lugar das fotos da referência) ===== */
+.scene { position: absolute; z-index: 1; overflow: hidden;
+  background: radial-gradient(70mm 50mm at 30% 35%, rgba(124,58,237,.55), transparent 70%), radial-gradient(60mm 45mm at 80% 60%, rgba(56,150,255,.35), transparent 70%), radial-gradient(70mm 40mm at 50% 100%, rgba(245,158,11,.30), transparent 70%), linear-gradient(180deg, #0B0B12, #0A0A0A); }
+.scene .net { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tri { position: absolute; z-index: 3; right: 0; bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #B8861A); }
+.tri.v { background: linear-gradient(135deg, var(--violet-2), var(--violet) 60%, #5B21B6); }
+.dots { position: absolute; z-index: 3; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.2mm; }
+.dots i { width: .7mm; height: .7mm; border-radius: 50%; background: rgba(255,255,255,.75); }
+.dots.g i { background: var(--gold); }
+
+/* aparelhos com telas reais dos projetos */
+.laptop { position: absolute; z-index: 2; }
+.laptop .scr { border-radius: 2mm 2mm 0 0; padding: 1.1mm; background: linear-gradient(160deg, #3a3a40, #121214); box-shadow: 0 0 0 .2mm rgba(255,255,255,.18), 0 4mm 10mm rgba(0,0,0,.55); }
+.laptop .scr img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: .8mm; }
+.laptop .base { height: 2.2mm; margin: 0 -5mm; border-radius: 0 0 2.4mm 2.4mm; background: linear-gradient(180deg, #d8d8dc, #8d8d93); box-shadow: 0 2mm 4mm rgba(0,0,0,.5); }
+.phone { position: absolute; z-index: 3; border-radius: 3.6mm; padding: .7mm; background: linear-gradient(160deg, #3a3a40, #0c0c0e 40%, #1b1b1f); box-shadow: 0 0 0 .2mm rgba(255,255,255,.2), 0 4mm 8mm rgba(0,0,0,.6); }
+.phone img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 2.9mm; }
+.phone.gold { box-shadow: 0 0 0 .35mm var(--gold), 0 0 7mm rgba(212,175,55,.45), 0 4mm 8mm rgba(0,0,0,.6); }
+
+/* ===== P1 · SOBRE ===== */
+.p1 .txt { margin-top: 5mm; display: grid; gap: 2.6mm; width: 80mm; }
+.stat { margin-top: 5mm; display: grid; grid-template-columns: 13mm auto 1fr; align-items: center; gap: 2.6mm; }
+.stat .ic { width: 13mm; height: 13mm; color: var(--gold); }
+.stat .ic svg { width: 100%; height: 100%; stroke-width: 2.4; }
+.stat .n { font-weight: 800; font-variation-settings: "wdth" 112; font-size: 25pt; color: var(--gold); line-height: 1; }
+.stat b { display: block; font-weight: 800; font-variation-settings: "wdth" 110; text-transform: uppercase; font-size: 7.2pt; letter-spacing: .02em; }
+.stat span { display: block; font-size: 7.5pt; line-height: 1.35; color: var(--muted); margin-top: .6mm; }
+.p1 .scene { left: 0; right: 0; top: 114mm; bottom: 0; clip-path: polygon(0 16mm, 62mm 6mm, 62mm 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ===== P2 · CONTATO (painel escuro) ===== */
+.p2 { background: radial-gradient(60mm 50mm at 50% 30%, rgba(124,58,237,.30), transparent 70%), radial-gradient(50mm 40mm at 50% 100%, rgba(212,175,55,.12), transparent 70%), linear-gradient(180deg, #111114, var(--ink)); color: #F4F1EA; }
+.p2 .ghost { position: absolute; left: 50%; top: 8mm; width: 92mm; height: 92mm; translate: -50% 0; border-radius: 50%; object-fit: cover; opacity: .13; filter: grayscale(.3);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.p2 .circ { position: absolute; z-index: 1; opacity: .5; }
+.p2 .safe { top: calc(var(--bleed) + 50mm); left: 13mm; right: 10mm; }
+.mark { text-align: center; display: grid; justify-items: center; }
+.mark img { width: 27mm; height: 27mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .45mm var(--gold), 0 0 9mm rgba(124,58,237,.6); }
+.word { margin-top: 3.5mm; font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: .01em; line-height: .9; display: flex; align-items: flex-start; justify-content: center; }
+.word sup { font-size: .34em; color: var(--violet-2); margin: .14em 0 0 .08em; letter-spacing: 0; }
+.sub { margin-top: 2.6mm; display: flex; align-items: center; gap: 2.4mm; font-family: var(--f-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .38em; color: var(--gold); }
+.sub::before, .sub::after { content: ""; width: 7mm; height: .3mm; background: var(--gold); }
+.p2 .bar { margin: 8mm 0 0; }
+.cont { margin-top: 5mm; display: grid; gap: 3.6mm; }
+.cont > div { display: grid; grid-template-columns: 7.4mm 1fr; gap: 3mm; align-items: center; }
+.cont i { width: 7.4mm; height: 7.4mm; border-radius: 50%; display: grid; place-items: center; color: var(--gold); box-shadow: inset 0 0 0 .35mm var(--gold); }
+.cont i svg { width: 3.8mm; height: 3.8mm; stroke-width: 3; }
+.cont b { font-size: 8.4pt; font-weight: 500; color: #F4F1EA; }
+.follow { margin-top: 6mm; padding-top: 4.5mm; border-top: .25mm solid rgba(244,241,234,.22); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4mm; }
+.follow h4 { font-weight: 800; font-variation-settings: "wdth" 112; font-size: 8.6pt; color: var(--gold); letter-spacing: .03em; text-transform: uppercase; }
+.follow .soc { margin-top: 2.4mm; display: flex; gap: 2.2mm; }
+.follow .soc i { width: 7.6mm; height: 7.6mm; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); }
+.follow .soc i svg { width: 4mm; height: 4mm; stroke-width: 3; }
+.follow .handle { margin-top: 2mm; font-size: 7pt; color: #B3ADA2; }
+.qr { width: 21mm; text-align: center; }
+.qr .tile { width: 21mm; height: 21mm; padding: 1.3mm; border-radius: 1.8mm; background: #fff; box-shadow: 0 0 0 .35mm var(--gold); }
+.qr .tile img { width: 100%; height: 100%; display: block; }
+.qr small { display: block; margin-top: 1.4mm; font-family: var(--f-mono); font-size: 4.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+/* ===== P3 · CAPA ===== */
+.p3 .logo { position: absolute; z-index: 5; left: 0; right: var(--bleed); top: calc(var(--bleed) + 10mm); display: grid; justify-items: center; }
+.p3 .logo .row { position: relative; display: flex; align-items: center; }
+.p3 .logo img { width: 33mm; height: 33mm; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .5mm var(--gold), 0 3mm 8mm rgba(124,58,237,.35); }
+.p3 .logo .circ { position: absolute; right: 100%; margin-right: -1mm; top: 50%; translate: 0 -50%; }
+.p3 .word { color: var(--txt); font-size: 34pt; }
+.p3 .sub { font-size: 7pt; }
+.p3 .head { position: absolute; z-index: 5; left: 9mm; top: 98mm; padding: 2mm 4mm 3mm 0; background: var(--paper); }
+.p3 .head .h { font-size: 19pt; line-height: 1.06; letter-spacing: -.01em; }
+.p3 .head .h em { font-style: normal; color: var(--gold); }
+.p3 .head .bar { margin-top: 4mm; }
+.p3 .scene { left: 0; right: 0; top: 70mm; bottom: 0; clip-path: polygon(0 82mm, 100% 0, 100% 100%, 0 100%); }
+
+/* ===== P4 / P5 · ÁREAS ===== */
+.area { margin-top: 5.5mm; display: grid; grid-template-columns: 21mm 1fr; gap: 4mm; align-items: center; }
+.area .disc { width: 21mm; height: 21mm; }
+.area h3 { font-weight: 800; font-variation-settings: "wdth" 112; text-transform: uppercase; font-size: 12.5pt; color: var(--gold); line-height: 1; }
+.area p { margin-top: 1.6mm; }
+.items { margin-top: 5mm; }
+.items li { list-style: none; display: grid; grid-template-columns: 12.5mm 1fr; gap: 3.5mm; align-items: center; padding: 3.4mm 0; border-top: .25mm solid var(--line); }
+.items li:first-child { border-top: 0; padding-top: 0; }
+.items .disc { width: 12.5mm; height: 12.5mm; }
+.items b { display: block; font-weight: 800; font-variation-settings: "wdth" 110; text-transform: uppercase; font-size: 7.8pt; letter-spacing: .01em; }
+.items p { font-size: 7.4pt; line-height: 1.4; margin-top: .6mm; }
+.p4 .scene { left: 0; right: 0; top: 122mm; bottom: 0; clip-path: polygon(0 0, 100% 24mm, 100% 100%, 0 100%); }
+.p5 .quote { position: absolute; z-index: 2; left: 0; right: 0; top: 124mm; bottom: 0; overflow: hidden; color: #F4F1EA;
+  background: radial-gradient(50mm 40mm at 85% 70%, rgba(124,58,237,.45), transparent 70%), radial-gradient(40mm 30mm at 10% 100%, rgba(212,175,55,.20), transparent 70%), linear-gradient(180deg, #121215, var(--ink)); }
+.p5 .quote .ghost { position: absolute; right: -16mm; top: 6mm; width: 62mm; height: 62mm; border-radius: 50%; object-fit: cover; opacity: .16;
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
+.p5 .quote .in { position: absolute; left: 9mm; right: 16mm; top: 14mm; }
+.p5 .quote .sig { margin-top: 6mm; font-family: var(--f-mono); font-size: 5.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.p5 .quote .qm { font-family: var(--f-serif); font-size: 44pt; line-height: .6; color: var(--gold); display: block; height: 9mm; }
+.p5 .quote p { font-size: 10.4pt; line-height: 1.38; color: #F4F1EA; }
+.p5 .quote p b { color: #FFFFFF; font-weight: 700; }
+.p5 .quote p .serif { font-family: var(--f-serif); font-style: italic; color: var(--gold-hi); font-size: 1.18em; }
+
+/* ===== P6 · VALORES ===== */
+.vals { margin-top: 5mm; }
+.vals li { list-style: none; display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; align-items: center; padding: 5mm 0; border-top: .25mm solid var(--line); }
+.vals li:first-child { border-top: 0; padding-top: 1mm; }
+.vals .disc { width: 17mm; height: 17mm; }
+.vals b { display: block; font-weight: 800; font-variation-settings: "wdth" 110; text-transform: uppercase; font-size: 8.4pt; color: var(--gold-d); letter-spacing: .01em; }
+.vals p { margin-top: 1mm; font-size: 7.5pt; line-height: 1.42; }
+.p6 .dark { position: absolute; z-index: 1; right: 0; bottom: 0; width: 100%; height: 70mm; clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: radial-gradient(40mm 30mm at 90% 80%, rgba(124,58,237,.55), transparent 70%), linear-gradient(160deg, #18181c, var(--ink)); }
+.p6 .dark .circ { position: absolute; right: calc(var(--bleed) + 4mm); bottom: 26mm; opacity: .8; }
+.p6 .web { position: absolute; z-index: 4; right: calc(var(--bleed) + 8mm); bottom: calc(var(--bleed) + 8mm); text-align: right; color: #F4F1EA; }
+.p6 .web small { display: block; font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.p6 .web b { display: block; margin-top: 1.2mm; font-size: 8.2pt; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-site" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="25" rx="2.5"/><path d="M6 15h36M18 40h12M24 34v6"/></symbol>
+  <symbol id="i-landing" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></symbol>
+  <symbol id="i-app" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 39h4"/><rect x="18" y="15" width="12" height="8" rx="1.5"/><path d="M18 28h12M18 32h8"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 48 48"><rect x="5" y="6" width="16" height="16" rx="2"/><rect x="27" y="6" width="16" height="10" rx="2"/><rect x="27" y="22" width="16" height="20" rx="2"/><rect x="5" y="28" width="16" height="14" rx="2"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 48 48"><path d="M24 4l3.6 11.4L39 19l-11.4 3.6L24 34l-3.6-11.4L9 19l11.4-3.6z"/><path d="M38 31l1.5 4.5L44 37l-4.5 1.5L38 43l-1.5-4.5L32 37l4.5-1.5z"/></symbol>
+  <symbol id="i-bio" viewBox="0 0 48 48"><path d="M20 28a8 8 0 0 0 11.3 0l6-6a8 8 0 0 0-11.3-11.3l-2.5 2.5"/><path d="M28 20a8 8 0 0 0-11.3 0l-6 6A8 8 0 0 0 22 37.3l2.5-2.5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 13V6M29 13V6M19 42v-7M29 42v-7M13 19H6M13 29H6M42 19h-7M42 29h-7"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 48 48"><path d="M28 6c8 0 14 6 14 14L28 34l-14-14C14 12 20 6 28 6z"/><circle cx="30" cy="18" r="4"/><path d="M14 20l-7 2 5 5M28 34l-2 7-5-5M12 36c-3 1-5 4-5 5 1 0 4-2 5-5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 10h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 8v-8H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M14 19h20M14 25h13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15.5 24.5l6 6 11-12"/></symbol>
+  <symbol id="i-maos" viewBox="0 0 48 48"><path d="M4 22l8-8 8 3 6-3 8 1 10 7"/><path d="M12 14l-8 12 14 13c1.5 1.4 3.7 1.3 5-.2l1-1.2"/><path d="M44 22l-9 11-6-5M20 17l-5 6c-1 1.2-.8 3 .5 3.8 1.2.8 2.8.6 3.8-.4L24 21l11 10"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 48 48"><path d="M14 5l7 9-4 5a26 26 0 0 0 12 12l5-4 9 7-4 7C21 41 7 27 7 9z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 12l18 14 18-14"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="9"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7.5 11 7.5 18S29 37 24 42c-5-5-7.5-11-7.5-18S19 11 24 6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s14-13 14-25a14 14 0 0 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 48 48"><path d="M8 41l2.6-8.4A17 17 0 1 1 17 39z"/><path d="M18 16c0 8 6 14 14 14l2.5-3.5-4-2-2 1.5c-2.5-1-4.5-3-5.5-5.5l1.5-2-2-4z"/></symbol>
+  <!-- linhas de circuito (como na marca da referência), em dourado e violeta -->
+  <symbol id="circuit" viewBox="0 0 60 40">
+    <g fill="none" stroke-width="1.3" stroke-linecap="round">
+      <path d="M60 8H40l-6 6H14" stroke="#D4AF37"/><circle cx="12" cy="14" r="2" stroke="#D4AF37"/>
+      <path d="M60 16H44l-4 4H22" stroke="#8B5CF6"/><circle cx="20" cy="20" r="2" stroke="#8B5CF6"/>
+      <path d="M60 24H36l-5-5H6" stroke="#D4AF37"/><circle cx="4" cy="19" r="2" stroke="#D4AF37"/>
+      <path d="M60 32H42l-6 6H18" stroke="#8B5CF6"/><circle cx="16" cy="38" r="2" stroke="#8B5CF6"/>
+      <path d="M50 2H30l-4 4h-8" stroke="#D4AF37" opacity=".7"/><circle cx="16" cy="6" r="1.8" stroke="#D4AF37" opacity=".7"/>
+    </g>
+  </symbol>
+</defs></svg>
+
+<!-- ================= LADO EXTERNO: aba | verso | capa ================= -->
+<section class="sheet out">
+
+  <!-- P1 · sobre -->
+  <div class="panel p1">
+    <div class="safe">
+      <div class="h h1a">Sobre a</div>
+      <div class="h h1b">VELIDI.AI</div>
+      <div class="bar"></div>
+      <div class="txt">
+        <p>Sou <b>Raul Victor</b>, desenvolvedor e web designer em Valinhos, SP. Uso ferramentas modernas e IA para transformar ideias em produtos <b>úteis, organizados e visualmente profissionais.</b></p>
+        <p><b>Minha missão</b> é tirar ideias do papel e transformá-las em soluções digitais que funcionam de verdade, resolvendo problemas reais de quem empreende.</p>
+        <p><b>Minha visão</b> é ser a escolha de confiança de pequenos negócios e empreendedores que querem crescer no digital com tecnologia moderna e IA.</p>
+      </div>
+      <div class="stat">
+        <i class="ic"><svg class="i"><use href="#i-rocket"/></svg></i>
+        <span class="n">13</span>
+        <div><b>Projetos no ar</b><span>transformando ideias<br>em produtos reais.</span></div>
+      </div>
+    </div>
+    <div class="scene" data-seed="3">
+      <svg class="net"></svg>
+      <div class="laptop" style="left:8mm;bottom:20mm;width:58mm"><div class="scr"><img src="../../../assets/projects/finlux.webp" alt=""></div><div class="base"></div></div>
+      <div class="phone gold" style="left:60mm;bottom:12mm;width:20mm"><img src="../../../assets/projects/torven-m.webp" alt=""></div>
+    </div>
+    <div class="dots" style="left:calc(var(--bleed) + 7mm);bottom:calc(var(--bleed) + 6mm)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tri" style="width:46mm;height:30mm"></div>
+  </div>
+
+  <!-- P2 · contato (painel escuro) -->
+  <div class="panel p2">
+    <img class="ghost" src="../../destaques/src/img/globo.jpg" alt="">
+    <svg class="circ" style="left:-2mm;top:22mm;width:30mm;height:20mm"><use href="#circuit"/></svg>
+    <svg class="circ" style="right:-4mm;bottom:-1mm;width:30mm;height:20mm;transform:scaleX(-1)"><use href="#circuit"/></svg>
+    <div class="safe">
+      <div class="mark">
+        <img src="../../destaques/src/img/globo.jpg" alt="">
+        <div class="word" style="font-size:25pt;color:#F4F1EA">VELIDI<sup>.AI</sup></div>
+        <div class="sub" style="font-size:5.8pt">Estúdio digital</div>
+      </div>
+      <div class="bar"></div>
+      <div class="cont">
+        <div><i><svg class="i"><use href="#i-tel"/></svg></i><b>(19) 98421-6068</b></div>
+        <div><i><svg class="i"><use href="#i-mail"/></svg></i><b>ai.velidi@gmail.com</b></div>
+        <div><i><svg class="i"><use href="#i-globo"/></svg></i><b>velidi-portfolio.vercel.app</b></div>
+        <div><i><svg class="i"><use href="#i-pin"/></svg></i><b>Valinhos, SP · atendo em todo lugar</b></div>
+      </div>
+      <div class="follow">
+        <div>
+          <h4>Siga e fale comigo</h4>
+          <div class="soc"><i><svg class="i"><use href="#i-insta"/></svg></i><i><svg class="i"><use href="#i-wa"/></svg></i></div>
+          <div class="handle">@rauul.vktor · WhatsApp</div>
+        </div>
+        <div class="qr"><div class="tile"><img src="qr-whats.svg" alt=""></div><small>WhatsApp</small></div>
+      </div>
+    </div>
+    <div class="dots g" style="left:13mm;bottom:calc(var(--bleed) + 6mm);opacity:.8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- P3 · capa -->
+  <div class="panel p3">
+    <div class="logo">
+      <div class="row"><svg class="circ" style="width:30mm;height:20mm"><use href="#circuit"/></svg><img src="../../destaques/src/img/globo.jpg" alt=""></div>
+      <div class="word" style="margin-top:4mm">VELIDI<sup>.AI</sup></div>
+      <div class="sub">Estúdio digital</div>
+    </div>
+    <div class="scene" data-seed="11">
+      <svg class="net"></svg>
+      <div class="laptop" style="right:calc(var(--bleed) + 14mm);bottom:30mm;width:56mm"><div class="scr"><img src="../../../assets/projects/dnact.webp" alt=""></div><div class="base"></div></div>
+      <div class="phone gold" style="left:14mm;bottom:16mm;width:21mm;transform:rotate(-6deg)"><img src="../../../assets/projects/veleads-m.webp" alt=""></div>
+      <div class="phone" style="left:36mm;bottom:10mm;width:19mm;transform:rotate(4deg)"><img src="../../../assets/projects/mana-m.webp" alt=""></div>
+    </div>
+    <div class="head">
+      <div class="h">Ideias grandes,<br><em>soluções que</em><br>funcionam.</div>
+      <div class="bar"></div>
+    </div>
+    <div class="tri" style="width:44mm;height:40mm"></div>
+  </div>
+</section>
+
+<!-- ================= LADO INTERNO ================= -->
+<section class="sheet ins">
+
+  <!-- P4 · áreas: presença digital -->
+  <div class="panel p4">
+    <div class="safe">
+      <div class="h h2">Áreas de atuação</div>
+      <div class="bar"></div>
+      <div class="area"><i class="disc"><svg class="i"><use href="#i-site"/></svg></i><div><h3>Presença digital</h3><p>Sites e páginas que mostram o seu negócio do jeito certo e trazem clientes.</p></div></div>
+      <ul class="items">
+        <li><i class="disc"><svg class="i"><use href="#i-site"/></svg></i><div><b>Sites profissionais</b><p>Presença digital que gera confiança e conquista clientes.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-landing"/></svg></i><div><b>Landing pages</b><p>Páginas que transformam visitantes em contatos e clientes.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-bio"/></svg></i><div><b>Bio sites</b><p>Tudo o que você oferece em um único link.</p></div></li>
+      </ul>
+    </div>
+    <div class="scene" data-seed="7">
+      <svg class="net"></svg>
+      <div class="phone" style="left:12mm;bottom:12mm;width:19mm;transform:rotate(-8deg)"><img src="../../../assets/projects/rosedoces-m.webp" alt=""></div>
+      <div class="phone gold" style="left:33mm;bottom:17mm;width:21mm"><img src="../../../assets/projects/lacruz-m.webp" alt=""></div>
+      <div class="phone" style="left:56mm;bottom:12mm;width:19mm;transform:rotate(8deg)"><img src="../../../assets/projects/jesuslives-m.webp" alt=""></div>
+    </div>
+    <div class="tri" style="width:40mm;height:30mm"></div>
+  </div>
+
+  <!-- P5 · áreas: tecnologia e IA -->
+  <div class="panel p5">
+    <div class="safe">
+      <div class="h h2">Áreas de atuação</div>
+      <div class="bar"></div>
+      <div class="area"><i class="disc"><svg class="i"><use href="#i-chip"/></svg></i><div><h3>Tecnologia &amp; IA</h3><p>Aplicativos e sistemas sob medida, com inteligência artificial quando faz sentido.</p></div></div>
+      <ul class="items">
+        <li><i class="disc"><svg class="i"><use href="#i-app"/></svg></i><div><b>Aplicativos</b><p>Sua ideia em uma experiência digital útil e profissional.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-sistema"/></svg></i><div><b>Sistemas de gestão</b><p>Organize o negócio e reduza processos manuais.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-ia"/></svg></i><div><b>Inteligência artificial</b><p>Processos mais eficientes com IA no seu produto.</p></div></li>
+      </ul>
+    </div>
+    <div class="quote">
+      <img class="ghost" src="../../destaques/src/img/globo.jpg" alt="">
+      <svg class="circ" style="position:absolute;right:2mm;bottom:6mm;width:34mm;height:22mm;opacity:.45;transform:scaleX(-1)"><use href="#circuit"/></svg>
+      <div class="in">
+        <span class="qm">“</span>
+        <p>Uma boa ideia não precisa ficar <span class="serif">apenas no papel.</span> <b>Eu transformo a sua em uma solução que funciona.</b></p>
+        <div class="sig">Raul Victor · VELIDI.AI</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P6 · valores -->
+  <div class="panel p6">
+    <div class="safe">
+      <div class="h h2">Meus valores</div>
+      <div class="bar"></div>
+      <ul class="vals">
+        <li><i class="disc"><svg class="i"><use href="#i-chat"/></svg></i><div><b>Transparência</b><p>Conversa direta comigo, sem intermediário. Você sabe o que está sendo feito e por quê.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-check"/></svg></i><div><b>Soluções que funcionam</b><p>Entendo o problema antes da tecnologia. O foco é resultado prático, não enfeite.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-ia"/></svg></i><div><b>Inovação com propósito</b><p>Ferramentas modernas e IA quando fazem sentido para o seu negócio.</p></div></li>
+        <li><i class="disc"><svg class="i"><use href="#i-maos"/></svg></i><div><b>Parceria</b><p>Acompanhamento do primeiro contato à entrega, ajustando juntos cada detalhe.</p></div></li>
+      </ul>
+    </div>
+    <div class="dark"><svg class="circ" style="width:40mm;height:27mm;transform:scaleX(-1)"><use href="#circuit"/></svg></div>
+    <div class="web"><small>13 projetos no ar</small><b>velidi-portfolio.vercel.app</b></div>
+  </div>
+</section>
+
+<script>
+/* rede de pontos e linhas (efeito "tecnologia") em cada cena; semente fixa para sair sempre igual */
+document.querySelectorAll(".scene").forEach((sc) => {
+  let s = +sc.dataset.seed || 1;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const r = sc.getBoundingClientRect(), W = r.width, H = r.height;
+  const svg = sc.querySelector(".net");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const pts = Array.from({ length: Math.round(W * H / 900) }, () => [rnd() * W, rnd() * H]);
+  const max = Math.min(W, H) * .2;
+  let out = "";
+  pts.forEach((a, i) => pts.slice(i + 1).forEach((b) => {
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (d < max) out += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(140,170,255,${(.38 * (1 - d / max)).toFixed(3)})" stroke-width=".6"/>`;
+  }));
+  const cols = ["#FFFFFF", "#9CC4FF", "#D4AF37", "#B9A2FF"];
+  pts.forEach(([x, y]) => {
+    const c = cols[Math.floor(rnd() * cols.length)], big = rnd() > .82;
+    if (big) out += `<circle cx="${x}" cy="${y}" r="5" fill="${c}" opacity=".18"/>`;
+    out += `<circle cx="${x}" cy="${y}" r="${big ? 1.8 : 1}" fill="${c}" opacity="${big ? .95 : .7}"/>`;
+  });
+  svg.innerHTML = out;
+});
+</script>
+</body>
+</html>
