@@ -167,6 +167,26 @@ b, strong { color: var(--fg); font-weight: 600; }
 .center-mark .cl .t { display: block; font-weight: 200; font-variation-settings: "wdth" 120; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; }
 .center-mark .cl .serif { display: block; line-height: 1.05; }
 .center-mark .rule { margin: 6mm auto 0; }
+
+/* ===== TEMA CLARO: sem fundo escuro, mantendo os brilhos roxo, azul e dourado ===== */
+:root { --fg: #141416; --muted: #4E4A44; --dim: #8A847A; --line: rgba(20, 20, 22, .09); --gold-txt: #A8841F; }
+.sheet, .p5 { background: #FFFFFF; }
+.grid { opacity: .7; }
+.p1 { background: radial-gradient(80mm 70mm at 30% 100%, rgba(212, 175, 55, .30), transparent 70%), radial-gradient(60mm 50mm at 100% 0%, rgba(56, 150, 255, .10), transparent 70%), #FFFFFF; }
+.p2 { background: radial-gradient(80mm 70mm at 50% 22%, rgba(124, 58, 237, .26), transparent 70%), radial-gradient(60mm 50mm at 50% 30%, rgba(56, 150, 255, .14), transparent 70%), #FFFFFF; }
+.p3 { background: radial-gradient(90mm 80mm at 55% 35%, rgba(124, 58, 237, .30), transparent 70%), radial-gradient(60mm 50mm at 45% 40%, rgba(56, 150, 255, .12), transparent 70%), radial-gradient(80mm 60mm at 50% 100%, rgba(212, 175, 55, .30), transparent 70%), #FFFFFF; }
+.p4 { background: radial-gradient(70mm 60mm at 0% 0%, rgba(124, 58, 237, .20), transparent 70%), radial-gradient(60mm 60mm at 100% 100%, rgba(212, 175, 55, .16), transparent 70%), #FFFFFF; }
+.p5 { background: radial-gradient(70mm 60mm at 50% 50%, rgba(56, 150, 255, .08), transparent 70%), #FFFFFF; }
+.p6 { background: radial-gradient(80mm 70mm at 100% 100%, rgba(124, 58, 237, .24), transparent 70%), #FFFFFF; }
+.eyebrow, .qr p b, .proj span, .proj-foot b, .mv h3, .pillars b, .chan span { color: var(--gold-txt); }
+.eyebrow::before { background: var(--gold-txt); }
+.serif, .logo-big .s, .quote-box .qm { color: #B8901F; }
+.ico { background: radial-gradient(circle at 35% 30%, #FFFFFF, #FBF6E9 70%); box-shadow: 0 0 0 .3mm rgba(212,175,55,.8), 0 1.2mm 3mm rgba(124,58,237,.12); }
+.ico svg { stroke: #B8901F; }
+.quote-box { background: linear-gradient(160deg, rgba(124,58,237,.16), rgba(212,175,55,.10)); box-shadow: inset 0 0 0 .3mm rgba(212,175,55,.6); }
+.quote-box small { color: var(--dim); }
+.phones .ph { box-shadow: 0 0 0 .2mm rgba(0,0,0,.15), 0 3mm 6mm rgba(20,10,40,.25); }
+.svc-foot { background: rgba(212,175,55,.08); }
 </style>
 </head>
 <body>
@@ -333,7 +353,7 @@ document.fonts.ready.then(() => {
     x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     x.fontStretch = "extra-expanded"; x.letterSpacing = cs.letterSpacing;
     const g = x.createLinearGradient(0, pad, 0, pad + r.height);
-    g.addColorStop(0, "#FFF3C9"); g.addColorStop(.2, "#F3DC8B"); g.addColorStop(.55, "#D4AF37"); g.addColorStop(1, "#8C6C16");
+    g.addColorStop(0, "#E9C95C"); g.addColorStop(.45, "#D4AF37"); g.addColorStop(1, "#8C6C16");
     x.fillStyle = g; x.textBaseline = "alphabetic"; x.fillText(el.textContent, pad, pad + base);
     const img = new Image(); img.src = c.toDataURL("image/png"); img.alt = el.textContent;
     img.style.cssText = `width:${w}px;height:${h}px;margin:${-pad}px;display:inline-block;vertical-align:top`;
