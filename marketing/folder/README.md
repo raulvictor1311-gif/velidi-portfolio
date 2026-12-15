@@ -14,7 +14,7 @@ Arquivo para a gráfica: `out/folder-velidi-a4-3dobras.pdf` (2 páginas: lado ex
 
 ## QR codes
 - WhatsApp: abre conversa com a mensagem "Olá Raul! Vi seu folder da VELIDI.AI."
-- Portfólio: https://velidi.com.br
+- Portfólio: https://velidi.ia.br
 Os dois foram testados lendo a imagem gerada. Teste também com o celular na prova impressa.
 
 ## Como editar

@@ -28,7 +28,7 @@ Abra http://localhost:5590
 
 ## No ar
 
-- Site: https://velidi.com.br
+- Site: https://velidi.ia.br
 - Repositório: https://github.com/raulvictor1311-gif/velidi-portfolio
 - A Vercel publica sozinha a cada commit na branch `main` (cerca de 1 minuto).
 

@@ -12,7 +12,7 @@ Arquivo para a gráfica: `out/panfleto-velidi-a5.pdf` (página 1 = frente, pági
 ## QR codes
 - WhatsApp (frente e verso): abre conversa com "Olá Raul! Vi seu panfleto da VELIDI.AI." — diferente do folder,
   para você saber de qual material o contato veio.
-- Portfólio (verso): https://velidi.com.br
+- Portfólio (verso): https://velidi.ia.br
 Testados lendo a imagem gerada; teste também com o celular na prova impressa.
 
 ## Como editar
