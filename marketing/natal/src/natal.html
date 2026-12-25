@@ -31,9 +31,10 @@ body{background:#000}
 .lights svg{width:100%;height:100%}
 
 /* globo (arte da marca) */
-.globe{position:absolute;right:-60px;top:250px;width:560px;opacity:.95;
-  mask-image:radial-gradient(closest-side circle at 50% 46%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side circle at 50% 46%,#000 55%,transparent 100%)}
-.story .globe{right:-40px;top:330px;width:620px}
+.robo{position:absolute;z-index:3;right:78px;top:246px;width:368px;aspect-ratio:1199/1312;border-radius:28px;overflow:hidden;transform:rotate(4deg);
+  border:3px solid rgba(212,175,55,.85);box-shadow:0 0 0 10px rgba(212,175,55,.08),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(124,58,237,.35)}
+.robo img{width:100%;height:100%;object-fit:cover;display:block}
+.story .robo{right:52px;top:350px;width:372px}
 
 .inner{position:relative;z-index:2;height:100%;padding:178px 88px 70px;display:flex;flex-direction:column}
 .story .inner{padding:260px 88px 150px}
@@ -79,7 +80,7 @@ body{background:#000}
   <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
   <div class="grid"></div>
   <div class="lights"><svg id="lights" viewBox="0 0 1080 150" preserveAspectRatio="none"></svg></div>
-  <img class="globe" src="img/globo.webp" alt="">
+  <div class="robo"><img src="img/robo.webp" alt=""></div>
 
   <div class="inner">
     <div class="top">
